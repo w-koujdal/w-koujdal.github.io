@@ -23,8 +23,8 @@ Walid Koujdal conçoit et développe des applications web et mobiles complètes,
 
 ## Offres
 
-- Petit site (une page) : 390 €
-- Site complet (plusieurs pages) : à partir de 700 €
+- Petit site (une page) : 390 €, hors nom de domaine
+- Site complet (plusieurs pages) : à partir de 700 €, hors nom de domaine
 - Application Android ou outil web sur mesure : sur devis
 - Profil Malt : https://www.malt.fr/profile/walidkoujdal
 
