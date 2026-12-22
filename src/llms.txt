@@ -21,6 +21,13 @@ Walid Koujdal conçoit et développe des applications web et mobiles complètes,
 - Grimoires — Jeu de réflexion Android : ranger les grimoires d'une bibliothèque enchantée par école de magie (12 écoles), avec chrono et créatures animées. Gratuit, sans pub, sans permission. Stack : Kotlin, Jetpack Compose, Canvas.
 - Sens — Application Android de prise de notes avec recherche sémantique 100 % embarquée (modèle MiniLM exécuté localement), dictée vocale et tags suggérés par IA. Stack : Flutter, Rust, ONNX Runtime, SQLite.
 
+## Offres
+
+- Petit site (une page) : 390 €
+- Site complet (plusieurs pages) : à partir de 700 €
+- Application Android ou outil web sur mesure : sur devis
+- Profil Malt : https://www.malt.fr/profile/walidkoujdal
+
 ## Contact
 
 - Email : walid.koujdal@gmail.com

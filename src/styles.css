@@ -381,6 +381,11 @@ html.sm .hero-hint { display: flex; }
 }
 .skill-tag[data-tip]:hover::after, .skill-tag[data-tip].tip-on::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* ── OFFRES ─────────────────────────────────────────────── */
+.offer-price { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-size: clamp(1.6rem, 3vw, 2.8rem); margin-bottom: .75rem; }
+.offer-price small { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 400; letter-spacing: .02em; color: var(--muted); }
+.offer-desc { color: var(--muted); line-height: 1.6; max-width: 38ch; }
+
 /* ── PROJETS · carton titre ─────────────────────────────── */
 .pintro-inner { display: flex; flex-direction: column; justify-content: center; gap: 2svh; padding-top: var(--nav-h); }
 .pi-row {
@@ -591,6 +596,14 @@ footer { padding: 1.5rem clamp(1.25rem, 7vw, 8rem); border-top: 1px solid color-
     .skill-tags { gap: .4rem; }
     .skill-tag { padding: .32rem .7rem; font-size: .82rem; }
     .skill-tag[data-tip]::after { white-space: normal; width: max-content; max-width: 62vw; }
+    .offers-inner .s-num { display: none; }
+    .offers-inner .s-title { font-size: 7vw; }
+    .offers-inner .hero-cta { gap: .6rem; }
+    .offers-inner .hero-cta a { padding: .8rem .85rem; font-size: .66rem; letter-spacing: 0; }
+    .offers-inner .skill-cat { margin-bottom: .5rem; padding-bottom: .35rem; }
+    .offer-price { font-size: 1.35rem; margin-bottom: .25rem; }
+    .offer-price small { display: inline; }
+    .offer-desc { font-size: .84rem; line-height: 1.45; max-width: none; }
     .skill-col:first-child .skill-tag[data-tip]::after { top: calc(100% + 9px); bottom: auto; }
 
     /* projet : le texte d'abord, puis l'écran prend toute la scène */
