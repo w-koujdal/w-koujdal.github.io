@@ -92,7 +92,7 @@ var projects = [
         theme: { bg: '#101010', fg: '#F5F2EA', accent: '#F5C400' },
         tags: ['Next.js 16', 'Supabase', 'Stripe', 'IA', 'React Native'],
         sub: { fr: 'SaaS de gestion pour artisans du bâtiment', en: 'Management SaaS for building trade craftsmen' },
-        result: { fr: 'Un devis complet généré en quelques secondes, avec les règles de chiffrage de 8 métiers', en: 'A full quote generated in seconds, with pricing rules for 8 trades' },
+        result: { fr: 'Un devis complet généré en quelques secondes, avec les règles de chiffrage de 8 métiers · 10 inscrits (déc. 2026)', en: 'A full quote generated in seconds, with pricing rules for 8 trades · 10 sign-ups (Dec. 2026)' },
         desc: {
             fr: 'SaaS de gestion pour artisans du bâtiment indépendants : devis générés par IA en quelques secondes (règles de chiffrage propres à 8 métiers), signature électronique, suivi des paiements et avis clients automatisés, avec une app mobile compagnon. Architecture multi-tenant sécurisée (RLS Postgres, CSP stricte, backups chiffrés AES-256-GCM).',
             en: 'Management SaaS for independent building trade craftsmen: AI-generated quotes in seconds (pricing rules tailored to 8 trades), e-signature, payment tracking and automated client reviews, plus a companion mobile app. Secure multi-tenant architecture (Postgres RLS, strict CSP, AES-256-GCM encrypted backups).'
