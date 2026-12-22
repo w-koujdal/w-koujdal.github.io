@@ -53,7 +53,8 @@ var EN = {
     contact_pre: 'What now?',
     contact_title: 'Have an idea or a project?',
     contact_desc: 'I usually reply within 24 to 48 hours.',
-    contact_btn: 'Send Me an Email'
+    contact_btn: 'Send Me an Email',
+    contact_review: 'Leave a Google review'
 };
 
 // Libellés utilisés par les chapitres projets
