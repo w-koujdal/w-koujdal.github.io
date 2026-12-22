@@ -26,7 +26,7 @@ var EN = {
     hero_greeting: 'Hi, I\'m <span class="accent">Walid</span><br>and I build custom websites and&nbsp;apps',
     hero_desc: 'Websites for shops and craftspeople, SaaS, Android apps: I handle everything, from design to launch.',
     proof_projects: 'projects built',
-    proof_clients: 'client websites live',
+    proof_clients: 'client website live',
     proof_saas: 'SaaS live',
     proof_oss: 'open-source apps',
     hero_btn_portfolio: 'My Projects',
@@ -117,27 +117,6 @@ var projects = [
             { src: 'Img/berbercandy-mobile-2.webp',    fr: 'Plats et quantités',            en: 'Dishes and quantities' },
             { src: 'Img/berbercandy-mobile-3.webp',    fr: 'Message prêt à envoyer',        en: 'Message ready to send' },
             { src: 'Img/berbercandy-mobile-4.webp',    fr: 'Les plateaux',                  en: 'The platters' }
-        ]
-    },
-    {
-        id: 'paradise',
-        label: 'Paradise',
-        category: 'pro',
-        url: 'https://paradise-saintgratien.vercel.app/',
-        theme: { bg: '#6E2C0D', fg: '#FFF3E2', accent: '#FFA75E' },
-        tags: ['Next.js', 'TypeScript', 'Supabase', 'React'],
-        sub: { fr: 'Bar à dessert — site vitrine', en: 'Dessert bar — showcase website' },
-        result: { fr: 'Carte, concept, événements et accès réunis sur un site lisible sur mobile', en: 'Menu, concept, events and directions on one mobile-friendly site' },
-        desc: {
-            fr: 'Site vitrine pour un bar à dessert à Saint-Gratien : carte des produits, présentation du concept, événements et informations pratiques, avec Supabase comme backend.',
-            en: 'Showcase website for a dessert bar in Saint-Gratien: product menu, concept presentation, events and practical info, powered by Supabase as backend.'
-        },
-        shots: [
-            { src: 'Img/paradise.webp',          fr: 'Page d\'accueil',  en: 'Home page' },
-            { src: 'Img/paradise-mobile-1.webp', fr: 'Accueil mobile',   en: 'Mobile home' },
-            { src: 'Img/paradise-mobile-2.webp', fr: 'Le concept',       en: 'The concept' },
-            { src: 'Img/paradise-mobile-3.webp', fr: 'La carte',         en: 'The menu' },
-            { src: 'Img/paradise-mobile-4.webp', fr: 'Nous trouver',     en: 'Find us' }
         ]
     },
     {
