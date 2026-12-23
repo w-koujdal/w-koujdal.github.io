@@ -50,6 +50,8 @@ function wk(svg,target,opt={}){
  const q=n=>svg.querySelector('[data-'+n+']'),mi=q('mi'),ma=q('ma'),ni=q('ni'),nh=q('nh');
  const still=matchMedia('(prefers-reduced-motion: reduce)');
  let intro=still.matches||opt.intro===false?INTRO:0,p=0,dir=0,last=0,raf=0,touch=false;
+ // site : ouverture de page, WK puis le nom entier, puis repli pendant que « wk-pose » (styles.css) le range
+ let ouv=intro<INTRO,o=0;const NOM=.85,REPLI=2.05;
  function draw(){
   let a='',b='',c='',d='';
   MK.forEach(m=>{if(intro<m.t)return;const s=D(mix(m.g,m.f,out((intro-m.s)/.42)));m.a?b+=s:a+=s;});
@@ -60,14 +62,17 @@ function wk(svg,target,opt={}){
   svg.setAttribute('viewBox','0 0 '+R(w)+' 100');svg.setAttribute('width',R(w*h/100));
  }
  function tick(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(intro<INTRO)intro=Math.min(INTRO,intro+dt*1.35);   // site : arrivée accélérée (1,2 s), calée sur « wk-pose » dans styles.css
-  p=dir>0?Math.min(OPEN,p+dt):Math.max(0,p-dt*1.35);
+  if(!last)last=now;
+  const dt=ouv?(now-last)/1000:Math.min(.05,(now-last)/1000);last=now;
+  if(ouv){o+=dt;dir=o>NOM&&o<REPLI?1:0;}
+  if(intro<INTRO)intro=Math.min(INTRO,intro+dt*1.35);
+  p=dir>0?Math.min(OPEN,p+dt*(ouv?1.35:1)):Math.max(0,p-dt*(ouv?1.8:1.35));
+  if(o>=REPLI&&p<=0)ouv=false;
   draw();
-  raf=intro<INTRO||(dir>0?p<OPEN:p>0)?requestAnimationFrame(tick):0;
+  raf=ouv||intro<INTRO||(dir>0?p<OPEN:p>0)?requestAnimationFrame(tick):0;
  }
- function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}}
- function set(v){dir=v?1:0;target.classList.toggle('open',!!v);   // site : le menu mobile s'efface pendant l'ouverture
+ function run(){if(!raf){last=ouv?0:performance.now();raf=requestAnimationFrame(tick);}}
+ function set(v){if(ouv)return;dir=v?1:0;target.classList.toggle('open',!!v);   // site : le menu mobile s'efface pendant l'ouverture
  if(still.matches){intro=INTRO;p=v?OPEN:0;draw();}else run();}
  const away=e=>{if(!target.contains(e.target))set(false);};
  const ev=[[target,'pointerenter',e=>{if(e.pointerType==='mouse')set(true);}],
