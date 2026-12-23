@@ -2,7 +2,7 @@
    Fond clair et sobre ; chaque projet teinte doucement le haut de page (--tint) et son cadre (--stage). */
 
 :root {
-    --ink: #121214; --soft: #565A64; --line: #E3E4E8; --mist: #F6F6F8; --tint: #F4ECE1;
+    --ink: #121214; --soft: #565A64; --line: #E3E4E8; --mist: #F6F6F8; --tint: #F8F3E3;
     --pad: clamp(1.1rem, 4vw, 4rem); --max: 1180px;
     --r: 10px; --ease: cubic-bezier(.2, .9, .25, 1);
 }
