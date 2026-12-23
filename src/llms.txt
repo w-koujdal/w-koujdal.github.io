@@ -8,7 +8,7 @@ Walid Koujdal conçoit et développe des applications web et mobiles complètes,
 
 - Front-End : JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap
 - Back-End : Node.js, Express, API REST, MySQL, Supabase (PostgreSQL), Stripe
-- Mobile : React Native
+- Mobile : Kotlin, Jetpack Compose, React Native, Flutter
 - Outils & méthodes : Git/GitHub, gestion de projet (PMBOK), tests API, cloud
 
 ## Projets

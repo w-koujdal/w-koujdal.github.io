@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Walid Koujdal — Développeur web et mobile, sites et apps sur mesure</title>
-    <meta name="description" content="Walid Koujdal, développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android, du design à la mise en ligne. 7 projets réalisés.">
-    <meta name="theme-color" content="#0D0D0D">
+    <meta name="description" content="Walid Koujdal, développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android, du design à la mise en ligne. 7 projets à essayer directement sur la page.">
+    <meta name="theme-color" content="#FFC800">
     <link rel="icon" type="image/svg+xml" href="Img/logo.svg">
     <link rel="icon" type="image/png" href="Img/favicon.png">
     <link rel="canonical" href="https://w-koujdal.github.io/">
@@ -13,33 +13,19 @@
     <meta property="og:url" content="https://w-koujdal.github.io/">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Walid Koujdal">
-    <meta property="og:title" content="Walid Koujdal — Développeur web et mobile, sites et apps sur mesure">
-    <meta property="og:description" content="Sites pour commerçants et artisans, SaaS et applications Android, du design à la mise en ligne. 7 projets réalisés.">
-    <meta property="og:image" content="https://w-koujdal.github.io/Img/Walid.png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1536">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://w-koujdal.github.io/">
-    <meta property="twitter:title" content="Walid Koujdal — Développeur web et mobile, sites et apps sur mesure">
-    <meta property="twitter:description" content="Sites pour commerçants et artisans, SaaS et applications Android, du design à la mise en ligne. 7 projets réalisés.">
-    <meta property="twitter:image" content="https://w-koujdal.github.io/Img/Walid.png">
+    <meta property="og:title" content="Walid Koujdal — Je crée des sites et des apps. Essayez-les.">
+    <meta property="og:description" content="Sites pour commerçants et artisans, SaaS et applications Android. 7 projets à essayer directement sur la page.">
+    <meta property="og:image" content="https://w-koujdal.github.io/Img/partage.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Thème + mode scrollytelling posés avant le premier rendu (évite tout flash) -->
-    <script>
-        (function () {
-            var d = document.documentElement;
-            try {
-                if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('dark');
-            } catch (e) { d.classList.add('dark'); }
-            // "sm" = scroll motion. Absent si l'utilisateur préfère réduire les animations → mise en page statique.
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('sm');
-        })();
-    </script>
+    <!-- Posé avant le rendu : sans JavaScript, les 7 projets s'affichent à la suite -->
+    <script>document.documentElement.classList.add('js');</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="Img/Walid-portrait.webp" type="image/webp">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
     <link href="./styles.css" rel="stylesheet">
 
     <!-- Nom du site affiché par Google au-dessus du titre (à la place de « GitHub ») -->
@@ -52,23 +38,22 @@
         "url": "https://w-koujdal.github.io/"
     }
     </script>
-
-    <!-- Structured data — Person schema -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Walid Koujdal",
         "url": "https://w-koujdal.github.io/",
-        "image": "https://w-koujdal.github.io/Img/Walid.png",
+        "image": "https://w-koujdal.github.io/Img/Walid-portrait.webp",
         "jobTitle": "Développeur Full Stack",
-        "description": "Développeur Full Stack spécialisé en React, Node.js et Cloud.",
+        "description": "Développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android.",
         "email": "walid.koujdal@gmail.com",
         "sameAs": [
             "https://github.com/w-koujdal",
-            "https://fr.linkedin.com/in/walid-koujdal-2a516b27b"
+            "https://fr.linkedin.com/in/walid-koujdal-2a516b27b",
+            "https://www.malt.fr/profile/walidkoujdal"
         ],
-        "knowsAbout": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express", "MySQL", "Supabase", "Stripe", "React Native", "Tailwind CSS", "Bootstrap", "API REST", "Vue.js", "PHP", "Symfony"],
+        "knowsAbout": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express", "MySQL", "Supabase", "PostgreSQL", "Stripe", "React Native", "Kotlin", "Jetpack Compose", "Flutter", "Tailwind CSS", "Bootstrap", "API REST", "Vue.js", "PHP", "Symfony", "SEO"],
         "owns": [
             {
                 "@type": "SoftwareApplication",
@@ -98,368 +83,253 @@
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Windows",
                 "description": "Compagnon Windows du Trieur : recherche dans les fichiers du PC depuis le téléphone, et inversement, sur le même Wi-Fi."
+            },
+            {
+                "@type": "VideoGame",
+                "name": "Sortilivres",
+                "alternateName": "Spellshelf",
+                "url": "https://play.google.com/store/apps/details?id=com.fioles.jeu",
+                "operatingSystem": "Android",
+                "description": "Jeu de réflexion : ranger une bibliothèque enchantée, une école de magie par étagère."
             }
         ]
     }
     </script>
 </head>
-
 <body>
+<a class="skip" href="#projets" data-key="skip">Aller aux projets</a>
 
-<!-- ── CHROME FIXE ───────────────────────────────────────────── -->
-<div id="loader" aria-hidden="true">
-    <span class="loader-mark">W<b>K</b></span>
-    <span id="loader-num">000</span>
-</div>
-<div id="progress" aria-hidden="true"><span></span></div>
-<div id="cursor" aria-hidden="true"><i></i></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="bench" id="top">
+    <header class="top">
+        <a class="brand" href="#top">Walid Koujdal</a>
+        <nav aria-label="Sections">
+            <a href="#offres" data-key="nav_offers">Prix</a>
+            <a href="#profil" data-key="nav_profile">Profil</a>
+            <a href="#contact" data-key="nav_contact">Contact</a>
+        </nav>
+        <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
+    </header>
 
-<nav id="navbar">
-    <div class="nav-inner">
-        <a href="#hero" class="nav-logo" aria-label="Walid Koujdal — accueil">W<b>K</b></a>
-
-        <div class="nav-links">
-            <a href="#hero"            data-key="nav_home">Accueil</a>
-            <a href="#profile"         data-key="nav_profile">Profil</a>
-            <a href="#skills"          data-key="nav_skills">Compétences</a>
-            <a href="#projects"        data-key="nav_projects">Projets</a>
-            <a href="#offers"          data-key="nav_offers">Offres</a>
-            <a href="#contact-section" data-key="nav_contact">Contact</a>
+    <main>
+    <section class="work" id="projets" aria-labelledby="titre">
+        <div class="pitch">
+            <h1 id="titre" data-key="h1">Je crée des sites et des apps. Essayez&#8209;les.</h1>
+            <p class="lead" data-key="lead">Développeur web et mobile. Sites pour commerçants et artisans, SaaS, applications Android&nbsp;: je m'occupe de tout, du design à la mise en ligne.</p>
+            <p class="cta">
+                <a class="btn" href="#contact" data-key="cta_contact">Parler de votre projet</a>
+                <a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
+            </p>
         </div>
 
-        <div class="nav-actions">
-            <button id="lang-toggle" class="nav-btn" aria-label="Changer de langue">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
-                </svg>
-                <span id="lang-text">FR</span>
-            </button>
-            <button class="theme-toggle nav-btn" aria-label="Changer le thème">
-                <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                </svg>
-                <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-            </button>
-            <button id="menu-btn" class="nav-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:22px;height:22px" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
-                </svg>
-            </button>
+        <div class="tabs" role="tablist" aria-label="Projets" data-label="tabs_label">
+            <button type="button" role="tab" id="tab-prestly" aria-controls="prestly"><b>Prestly</b><span data-key="st_prestly">SaaS en ligne</span></button>
+            <button type="button" role="tab" id="tab-berbercandy" aria-controls="berbercandy"><b>Berber Candy</b><span data-key="st_berber">Site client</span></button>
+            <button type="button" role="tab" id="tab-trieur" aria-controls="trieur"><b>Trieur</b><span>Open source</span></button>
+            <button type="button" role="tab" id="tab-trieurpc" aria-controls="trieurpc"><b>Trieur PC</b><span>Open source</span></button>
+            <button type="button" role="tab" id="tab-fait" aria-controls="fait"><b>Fait&nbsp;?</b><span>Android</span></button>
+            <button type="button" role="tab" id="tab-sortilivres" aria-controls="sortilivres"><b data-key="name_sorti">Sortilivres</b><span>Google Play</span></button>
+            <button type="button" role="tab" id="tab-sens" aria-controls="sens"><b>Sens</b><span>Android</span></button>
         </div>
-    </div>
-</nav>
 
-<div id="mobile-menu" class="hidden">
-    <a href="#hero"            data-key="nav_home">Accueil</a>
-    <a href="#profile"         data-key="nav_profile">Profil</a>
-    <a href="#skills"          data-key="nav_skills">Compétences</a>
-    <a href="#projects"        data-key="nav_projects">Projets</a>
-    <a href="#offers"          data-key="nav_offers">Offres</a>
-    <a href="#contact-section" data-key="nav_contact">Contact</a>
-</div>
-
-<ol id="rail" aria-hidden="true"></ol>
-
-<main>
-
-<!-- ── 00 · HERO ─────────────────────────────────────────────── -->
-<section id="hero" class="scene" data-scene="hero" data-rail="nav_home" style="--len:1.8">
-    <div class="stage">
-        <div class="stage-inner">
-            <div class="hero-line hero-line-l" aria-hidden="true"><span data-chars>Walid</span></div>
-
-            <div class="hero-grid">
-                <div class="hero-copy">
-                    <div class="eyebrow hero-i" data-key="hero_tag">Développeur web &amp; mobile</div>
-                    <h1 class="hero-title hero-i" data-key="hero_greeting">
-                        Salut, moi c'est <span class="accent">Walid</span><br>
-                        et je crée des sites et des apps sur&nbsp;mesure
-                    </h1>
-                    <p class="hero-desc hero-i" data-key="hero_desc">
-                        Sites pour commerçants et artisans, SaaS, applications Android&nbsp;: je m'occupe de tout, du design à la mise en ligne.
-                    </p>
-                    <ul class="hero-proof hero-i" aria-label="En chiffres">
-                        <li><b>7</b> <span data-key="proof_projects">projets réalisés</span></li>
-                        <li><b>1</b> <span data-key="proof_clients">site client en ligne</span></li>
-                        <li><b>1</b> <span data-key="proof_saas">SaaS en ligne</span></li>
-                        <li><b>2</b> <span data-key="proof_oss">apps open source</span></li>
-                    </ul>
-                    <div class="hero-cta hero-i">
-                        <a href="#projects" class="btn-primary" data-key="hero_btn_portfolio">Mes Projets</a>
-                        <a href="Img/CV_Walid_KOUJDAL.pdf" class="btn-ghost" data-key="hero_btn_cv" target="_blank" rel="noopener">Mon CV</a>
+        <div class="panels">
+            <article id="prestly" role="tabpanel" aria-labelledby="tab-prestly" style="--bg:#FFC800;--ink:#15120A;--pop:#FFC800">
+                <div class="demo"><noscript><img src="Img/prestly.webp" alt="Page d'accueil de Prestly" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="prestly_h">Le devis d'un artisan, écrit en quelques secondes</h2>
+                        <p class="links">
+                            <a class="btn" href="https://prestly.fr" target="_blank" rel="noopener">prestly.fr</a>
+                            <button type="button" class="btn line" data-shots="prestly" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="prestly_d">SaaS de gestion pour artisans du bâtiment indépendants&nbsp;: devis générés par IA avec les règles de chiffrage de 8 métiers, signature électronique, suivi des paiements, avis clients automatisés et app mobile. 10 inscrits en décembre 2026.</p>
+                        <p data-key="prestly_t">Sous le capot&nbsp;: architecture multi-tenant isolée (RLS Postgres), CSP stricte, sauvegardes chiffrées AES-256-GCM.</p>
+                        <p class="stack">Next.js 16, React Native, Supabase, Stripe, IA</p>
                     </div>
                 </div>
-                <div class="hero-slot">
-                    <div class="hero-photo">
-                        <div class="hero-photo-inner">
-                            <picture>
-                                <source srcset="Img/Walid-portrait.webp" type="image/webp">
-                                <img src="Img/Walid.png" alt="Walid Koujdal" width="880" height="1100" fetchpriority="high">
-                            </picture>
-                        </div>
+            </article>
+
+            <article id="berbercandy" role="tabpanel" aria-labelledby="tab-berbercandy" style="--bg:#1A2236;--ink:#F6EEDF;--pop:#E3BE6B">
+                <div class="demo"><noscript><img src="Img/berbercandy.webp" alt="Page d'accueil de Berber Candy" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="berber_h">Une commande Instagram complète, prête en une minute</h2>
+                        <p class="links">
+                            <a class="btn" href="https://berber-candy.vercel.app/" target="_blank" rel="noopener" data-key="visit">Voir le site</a>
+                            <button type="button" class="btn line" data-shots="berbercandy" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="berber_d">Site d'un traiteur artisanal qui ne prend ses commandes que par message. Le client choisit l'événement et les plats, le message s'écrit tout seul, un clic le copie et ouvre Instagram. Le traiteur reçoit un brief complet au lieu de dix allers-retours.</p>
+                        <p data-key="berber_t">Direction artistique inspirée du zellige, photos AVIF/WebP, SEO complet (données structurées, Search Console, IndexNow), accessibilité mobile.</p>
+                        <p class="stack">HTML, CSS, JavaScript, SEO, Vercel</p>
                     </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="hero-line hero-line-r" aria-hidden="true"><span data-chars>Koujdal</span></div>
-
-            <div class="hero-hint" aria-hidden="true">
-                <span data-key="hero_hint">Défiler</span>
-                <i></i>
-            </div>
-
-            <!-- Tech marquee (dupliquée en JS pour la boucle) -->
-            <div class="marquee-wrap" aria-hidden="true">
-                <div class="marquee-track">
-                    <span class="marquee-item"><span class="m-dot"></span>JavaScript</span>
-                    <span class="marquee-item"><span class="m-dot"></span>React</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Next.js</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Node.js</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Express</span>
-                    <span class="marquee-item"><span class="m-dot"></span>MySQL</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Supabase</span>
-                    <span class="marquee-item"><span class="m-dot"></span>React Native</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Tailwind CSS</span>
-                    <span class="marquee-item"><span class="m-dot"></span>API REST</span>
-                    <span class="marquee-item"><span class="m-dot"></span>JWT</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Git / GitHub</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Vue.js</span>
-                    <span class="marquee-item"><span class="m-dot"></span>Cloud</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── MANIFESTE ─────────────────────────────────────────────── -->
-<section id="manifesto" class="scene over alt" data-scene="manifesto" style="--len:1.5">
-    <div class="stage">
-        <div class="stage-inner manifesto-inner">
-            <div class="eyebrow" data-key="manifesto_eye">Approche</div>
-            <p class="manifesto-text" data-key="manifesto" data-words>Je conçois des applications complètes, du back-end à l'interface. <em>Simples, utiles, bien pensées</em> — et toujours orientées utilisateur.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ── 01 · PROFIL (défilement horizontal) ───────────────────── -->
-<section id="profile" class="scene over" data-scene="profile" data-rail="nav_profile" style="--len:2.6">
-    <div class="stage">
-        <div class="stage-inner">
-            <div class="h-track">
-                <div class="h-panel h-intro">
-                    <span class="big-num" aria-hidden="true">01</span>
-                    <h2 class="big-title" data-key="profile_title">Mon profil</h2>
-                    <p class="h-hint" data-key="profile_hint">Trois temps, une trajectoire.</p>
-                </div>
-                <article class="h-panel p-card">
-                    <span class="p-num" aria-hidden="true">01</span>
-                    <svg class="p-card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                    </svg>
-                    <h3 class="p-card-title" data-key="profile_card1_title">Le déclic</h3>
-                    <p class="p-card-desc" data-key="profile_card1_desc">Curieux de nature, j'ai découvert le monde du code en explorant HTML, CSS et JavaScript. Très vite, je me suis passionné pour la création d'interfaces, ce qui m'a naturellement orienté vers le développement web.</p>
-                </article>
-                <article class="h-panel p-card">
-                    <span class="p-num" aria-hidden="true">02</span>
-                    <svg class="p-card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                    </svg>
-                    <h3 class="p-card-title" data-key="profile_card2_title">La formation</h3>
-                    <p class="p-card-desc" data-key="profile_card2_desc">Titulaire d'un titre de Coordinateur de projets informatiques. J'ai acquis des compétences solides en développement Full Stack ainsi qu'en infrastructure cloud.</p>
-                </article>
-                <article class="h-panel p-card">
-                    <span class="p-num" aria-hidden="true">03</span>
-                    <svg class="p-card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                    </svg>
-                    <h3 class="p-card-title" data-key="profile_card3_title">Ma vision</h3>
-                    <p class="p-card-desc" data-key="profile_card3_desc">J'accorde une grande importance à l'accessibilité, à la performance et à l'esthétique. Je crois en des interfaces simples, utiles et bien pensées, toujours orientées utilisateur. J'aime résoudre de vrais problèmes avec créativité.</p>
-                </article>
-            </div>
-            <div class="h-progress" aria-hidden="true"><span></span></div>
-        </div>
-    </div>
-</section>
-
-<!-- ── 02 · COMPÉTENCES (du chaos à l'ordre) ─────────────────── -->
-<section id="skills" class="scene over alt" data-scene="skills" data-rail="nav_skills" style="--len:1.9">
-    <div class="stage">
-        <div class="stage-inner skills-inner">
-            <div class="section-header">
-                <span class="s-num" aria-hidden="true">02</span>
-                <h2 class="s-title" data-key="skills_title">Compétences</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-col">
-                    <div class="skill-cat">Front-End</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag" data-tip="Langage universel du web, client &amp; serveur">JavaScript</span>
-                        <span class="skill-tag" data-tip="Bibliothèque UI par Meta, basée sur des composants">React</span>
-                        <span class="skill-tag" data-tip="Framework CSS utilitaire-first, ultra-flexible">Tailwind CSS</span>
-                        <span class="skill-tag" data-tip="Framework JavaScript progressif et accessible">Vue.js</span>
-                        <span class="skill-tag" data-tip="Framework CSS responsive prêt à l'emploi">Bootstrap</span>
-                        <span class="skill-tag" data-tip="Framework React full-stack, SSR et SSG">Next.js</span>
-                        <span class="skill-tag" data-tip="Structure et style de toutes les pages web">HTML / CSS</span>
+            <article id="trieur" role="tabpanel" aria-labelledby="tab-trieur" style="--bg:#B8B2FF;--ink:#14112B;--pop:#B8B2FF">
+                <div class="demo"><noscript><img src="Img/trieur-recherche.webp" alt="Recherche dans Trieur" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="trieur_h">Retrouver une capture par le texte qu'elle contient</h2>
+                        <p class="links">
+                            <a class="btn" href="https://github.com/w-koujdal/trieur" target="_blank" rel="noopener" data-key="code">Voir le code</a>
+                            <button type="button" class="btn line" data-shots="trieur" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="trieur_d">App Android qui cherche dans les captures, photos et PDF. La lecture du texte (OCR) tourne entièrement sur le téléphone&nbsp;: rien ne part sur Internet. Tri automatique par catégorie et nettoyage guidé des codes expirés, doublons et vieilles captures.</p>
+                        <p data-key="trieur_t">Licence MIT, tests unitaires, échanges chiffrés entre appareils du même Wi-Fi (ECDH P-256 + AES-256-GCM). En français et en anglais.</p>
+                        <p class="stack">Kotlin, Jetpack Compose, Room FTS4, ML Kit</p>
                     </div>
                 </div>
-                <div class="skill-col">
-                    <div class="skill-cat">Back-End</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag" data-tip="JavaScript côté serveur, haute performance">Node.js</span>
-                        <span class="skill-tag" data-tip="Framework web minimaliste pour Node.js">Express</span>
-                        <span class="skill-tag" data-tip="Architecture HTTP pour échanges client/serveur">API REST</span>
-                        <span class="skill-tag" data-tip="Base de données relationnelle open-source">MySQL</span>
-                        <span class="skill-tag" data-tip="Tokens signés pour l'authentification sécurisée">JWT</span>
-                        <span class="skill-tag" data-tip="Langage back-end historique du web">PHP</span>
-                        <span class="skill-tag" data-tip="Framework PHP robuste et modulaire">Symfony</span>
+            </article>
+
+            <article id="trieurpc" role="tabpanel" aria-labelledby="tab-trieurpc" style="--bg:#4C9BFF;--ink:#04142B;--pop:#7DB6FF">
+                <div class="demo"><noscript><img src="Img/trieurpc-recherche.webp" alt="Recherche dans Trieur PC" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="pc_h">Chercher dans son PC depuis son téléphone</h2>
+                        <p class="links">
+                            <a class="btn" href="https://github.com/w-koujdal/trieur-pc" target="_blank" rel="noopener" data-key="code">Voir le code</a>
+                            <button type="button" class="btn line" data-shots="trieurpc" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="pc_d">Le compagnon Windows de Trieur&nbsp;: le téléphone cherche dans les fichiers du PC, et inversement, sur le même Wi-Fi. Livré dans un simple .exe autonome, sans navigateur à ouvrir.</p>
+                        <p data-key="pc_t">Licence MIT, jumelage par code, échanges chiffrés, protection contre le DNS rebinding et le CSRF.</p>
+                        <p class="stack">Kotlin/JVM, JavaFX WebView, jpackage</p>
                     </div>
                 </div>
-                <div class="skill-col">
-                    <div class="skill-cat" data-key="skills_cat_tools">Outils &amp; Méthodes</div>
-                    <div class="skill-tags">
-                        <span class="skill-tag" data-tip="Versioning et collaboration de code">Git / GitHub</span>
-                        <span class="skill-tag" data-key="skill_pm" data-tip="Référentiel PMI des bonnes pratiques projet">Gestion de projet (PMBOK)</span>
-                        <span class="skill-tag" data-key="skill_arch" data-tip="Conception structurelle des systèmes logiciels">Architecture projet</span>
-                        <span class="skill-tag" data-key="skill_tests" data-tip="Validation des endpoints et contrats d'API">Tests API</span>
-                        <span class="skill-tag" data-key="skill_cloud" data-tip="Hébergement et services distants scalables">Cloud (bases)</span>
-                        <span class="skill-tag" data-tip="Apps mobile iOS &amp; Android en React">React Native</span>
+            </article>
+
+            <article id="fait" role="tabpanel" aria-labelledby="tab-fait" style="--bg:#3ECF86;--ink:#06210F;--pop:#3ECF86">
+                <div class="demo"><noscript><img src="Img/fait-accueil.webp" alt="Accueil de Fait ?" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="fait_h">Ne plus se demander «&nbsp;est-ce que j'ai fermé la porte&nbsp;?&nbsp;»</h2>
+                        <p class="links">
+                            <button type="button" class="btn" data-shots="fait" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="fait_d">App Android&nbsp;: un appui note que c'est fait, avec une photo preuve gardée hors de la galerie. Les rappels ne sonnent que si ce n'est pas encore fait, même en silencieux. La check-list «&nbsp;Je sors&nbsp;» est lue à voix haute.</p>
+                        <p data-key="fait_t">Née de demandes d'utilisateurs sur Reddit. Gratuite, sans pub, sans Internet, 2,3 Mo.</p>
+                        <p class="stack">Kotlin, Jetpack Compose</p>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
+            </article>
 
-<!-- ── 03 · PROJETS — carton titre ───────────────────────────── -->
-<section id="projects" class="scene over" data-scene="pintro" data-rail="nav_projects" style="--len:1.1">
-    <div class="stage">
-        <div class="stage-inner pintro-inner">
-            <div class="pi-row" aria-hidden="true">
-                <span data-key="projects_title">Projets</span><span class="o" data-key="projects_title">Projets</span><span data-key="projects_title">Projets</span><span class="o" data-key="projects_title">Projets</span><span data-key="projects_title">Projets</span><span class="o" data-key="projects_title">Projets</span>
-            </div>
-            <div class="pi-mid">
-                <span class="pi-num" aria-hidden="true">03</span>
-                <h2 class="pi-title"><span id="proj-count">7</span> <span data-key="projects_sub">projets, racontés écran par écran</span></h2>
-                <span class="pi-arrow" aria-hidden="true">↓</span>
-            </div>
-            <div class="pi-row pi-row-2" aria-hidden="true">
-                <span class="o" data-key="projects_title">Projets</span><span data-key="projects_title">Projets</span><span class="o" data-key="projects_title">Projets</span><span data-key="projects_title">Projets</span><span class="o" data-key="projects_title">Projets</span><span data-key="projects_title">Projets</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Un chapitre par projet, généré depuis le tableau `projects` de script.js -->
-<div id="projects-root"></div>
-
-<!-- ── 04 · OFFRES ───────────────────────────────────────────── -->
-<section id="offers" class="scene over alt" data-scene="offers" data-rail="nav_offers" style="--len:.6">
-    <div class="stage">
-        <div class="stage-inner skills-inner offers-inner">
-            <div class="section-header">
-                <span class="s-num" aria-hidden="true">04</span>
-                <h2 class="s-title" data-key="offers_title">Ce que je propose</h2>
-            </div>
-            <div class="skills-grid">
-                <div>
-                    <h3 class="skill-cat" data-key="offer1_name">Petit site</h3>
-                    <p class="offer-price" data-key="offer1_price">390&nbsp;€</p>
-                    <p class="offer-desc" data-key="offer1_desc">Une page adaptée au mobile, avec un formulaire ou un lien Instagram, mise en ligne comprise (hors nom de domaine). Une série de retouches incluse.</p>
-                </div>
-                <div>
-                    <h3 class="skill-cat" data-key="offer2_name">Site complet</h3>
-                    <p class="offer-price" data-key="offer2_price"><small>à partir de</small> 700&nbsp;€</p>
-                    <p class="offer-desc" data-key="offer2_desc">Plusieurs pages, un contenu plus travaillé et le référencement Google, mise en ligne comprise (hors nom de domaine).</p>
-                </div>
-                <div>
-                    <h3 class="skill-cat" data-key="offer3_name">Application sur mesure</h3>
-                    <p class="offer-price" data-key="offer3_price">Sur devis</p>
-                    <p class="offer-desc" data-key="offer3_desc">Application Android ou outil web avec comptes, paiement ou données. On en parle, je vous envoie un prix.</p>
-                </div>
-            </div>
-            <div class="hero-cta">
-                <a href="#contact-section" class="btn-primary" data-key="offers_btn">Demander un devis</a>
-                <a href="https://www.malt.fr/profile/walidkoujdal" class="btn-ghost" data-key="offers_malt" target="_blank" rel="noopener">Mon profil Malt</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── CONTACT ───────────────────────────────────────────────── -->
-<section id="contact-section" class="scene over" data-scene="contact" data-rail="nav_contact" data-out="0" style="--len:1.4">
-    <div class="stage">
-        <div class="stage-inner">
-            <div class="contact-pre" aria-hidden="true" data-key="contact_pre">Et maintenant&nbsp;?</div>
-            <div class="contact-pulse" aria-hidden="true"></div>
-            <div class="contact-fill">
-                <div class="contact-inner">
-                    <div class="eyebrow c-i">Contact</div>
-                    <h2 class="contact-h" data-key="contact_title" data-words>Vous avez une idée ou un projet&nbsp;?</h2>
-                    <p class="contact-sub c-i" data-key="contact_desc">Je réponds généralement sous 24 à 48h.</p>
-                    <div class="contact-actions c-i">
-                        <a href="mailto:walid.koujdal@gmail.com" class="btn-primary" data-key="contact_btn">M'envoyer un email</a>
-                        <button type="button" id="copy-email-btn" class="copy-email-btn" data-email="walid.koujdal@gmail.com" aria-label="Copier l'adresse email">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                            </svg>
-                            <span class="copy-email-text">walid.koujdal@gmail.com</span>
-                        </button>
-                        <a id="google-review-link" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" class="copy-email-btn" data-key="contact_review">Laisser un avis Google</a>
-                        <span id="copy-email-feedback" aria-live="polite" class="sr-only"></span>
+            <article id="sortilivres" role="tabpanel" aria-labelledby="tab-sortilivres" style="--bg:#2B1658;--ink:#F5EDFF;--pop:#FFCF70">
+                <div class="demo"><noscript><img src="Img/grimoires-partie.webp" alt="Une partie de Sortilivres" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="sorti_h">Une bibliothèque enchantée à remettre en ordre</h2>
+                        <p class="links">
+                            <a class="btn" href="https://play.google.com/store/apps/details?id=com.fioles.jeu" target="_blank" rel="noopener" data-key="play">Jouer sur Android</a>
+                            <button type="button" class="btn line" data-shots="sortilivres" data-key="shots">Voir les captures</button>
+                        </p>
+                    </div>
+                    <div>
+                        <p data-key="sorti_d">Jeu de réflexion Android&nbsp;: une seule école de magie par étagère, parmi 12. Chaque étagère complétée libère sa créature (phénix, ours de givre, aigle de foudre…). Niveaux infinis, tous vérifiés faisables par un solveur, et un défi du jour.</p>
+                        <p data-key="sorti_t">Sur Google Play, gratuit et sans compte, avec une petite bannière de pub. 3,1 Mo.</p>
+                        <p class="stack">Kotlin, Jetpack Compose, Canvas, OpenGL ES</p>
                     </div>
                 </div>
-                <footer>
-                    <div class="footer-inner">
-                        <span class="footer-name">Walid Koujdal</span>
-                        <div class="footer-links">
-                            <a href="mailto:walid.koujdal@gmail.com">walid.koujdal@gmail.com</a>
-                            <a href="https://github.com/w-koujdal" target="_blank" rel="noopener">GitHub</a>
-                            <a href="https://fr.linkedin.com/in/walid-koujdal-2a516b27b" target="_blank" rel="noopener">LinkedIn</a>
-                        </div>
-                        <span class="footer-copy">&copy; <span id="copyright-year">2026</span> Walid Koujdal</span>
+            </article>
+
+            <article id="sens" role="tabpanel" aria-labelledby="tab-sens" style="--bg:#62D0DE;--ink:#04222A;--pop:#62D0DE">
+                <div class="demo"><noscript><img src="Img/mesnotes-recherche.webp" alt="Recherche dans Sens" loading="lazy"></noscript></div>
+                <div class="info">
+                    <div>
+                        <h2 data-key="sens_h">Retrouver une note par son sens, sans les bons mots</h2>
+                        <p class="links">
+                            <button type="button" class="btn" data-shots="sens" data-key="shots">Voir les captures</button>
+                        </p>
                     </div>
-                </footer>
-            </div>
+                    <div>
+                        <p data-key="sens_d">App de notes Android avec recherche sémantique 100&nbsp;% embarquée&nbsp;: chaque note devient un vecteur, calculé sur le téléphone par un modèle MiniLM, sans aucune API cloud. Dictée vocale, tags suggérés par IA, import en masse et corbeille.</p>
+                        <p data-key="sens_t">Un pont FFI relie Flutter, Rust et ONNX Runtime.</p>
+                        <p class="stack">Flutter, Rust, ONNX Runtime, SQLite</p>
+                    </div>
+                </div>
+            </article>
         </div>
-    </div>
-</section>
-
-</main>
-
-<!-- ── GALLERY MODAL ─────────────────────────────────────────── -->
-<div id="gallery-modal" aria-modal="true" role="dialog" aria-label="Galerie projet">
-    <div id="gallery-backdrop"></div>
-    <button id="gallery-close" aria-label="Fermer">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-    </button>
-    <button id="gallery-prev" aria-label="Précédent">&#8592;</button>
-    <div id="gallery-img-wrap">
-        <img id="gallery-img" src="" alt="">
-    </div>
-    <button id="gallery-next" aria-label="Suivant">&#8594;</button>
-    <div id="gallery-dots"></div>
-    <div id="gallery-counter"></div>
+    </section>
+    </main>
 </div>
 
-<!-- ── VIDEO MODAL ───────────────────────────────────────────── -->
-<div id="video-modal" aria-modal="true" role="dialog" aria-label="Démo projet">
-    <div id="video-modal-backdrop"></div>
-    <div id="video-modal-box">
-        <button id="video-modal-close" aria-label="Fermer">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-        </button>
-        <video id="video-modal-player" controls playsinline></video>
+<section class="offers" id="offres" aria-labelledby="offres-h">
+    <h2 id="offres-h" data-key="offers_h">Ce que ça coûte</h2>
+    <div class="offer-list">
+        <div class="offer">
+            <h3 data-key="o1_n">Petit site</h3>
+            <p class="price" data-key="o1_p">390&nbsp;€</p>
+            <p data-key="o1_d">Une page adaptée au mobile, avec un formulaire ou un lien Instagram. Mise en ligne et une série de retouches comprises.</p>
+            <a href="mailto:walid.koujdal@gmail.com?subject=Petit%20site%20(390%20%E2%82%AC)" data-key="o1_a">Demander un petit site</a>
+        </div>
+        <div class="offer">
+            <h3 data-key="o2_n">Site complet</h3>
+            <p class="price" data-key="o2_p"><small>dès</small> 700&nbsp;€</p>
+            <p data-key="o2_d">Plusieurs pages, un contenu plus travaillé et le référencement Google. Mise en ligne comprise.</p>
+            <a href="mailto:walid.koujdal@gmail.com?subject=Site%20complet" data-key="o2_a">Demander un site complet</a>
+        </div>
+        <div class="offer">
+            <h3 data-key="o3_n">Application sur mesure</h3>
+            <p class="price" data-key="o3_p">Sur devis</p>
+            <p data-key="o3_d">Application Android ou outil web avec comptes, paiement ou données. On en parle, je vous envoie un prix.</p>
+            <a href="mailto:walid.koujdal@gmail.com?subject=Application%20sur%20mesure" data-key="o3_a">Demander un devis</a>
+        </div>
     </div>
-</div>
+    <p class="fine"><span data-key="offers_fine">Nom de domaine non compris.</span> <a href="https://www.malt.fr/profile/walidkoujdal" target="_blank" rel="noopener" data-key="offers_malt">Me réserver sur Malt</a></p>
+</section>
 
-<script src="./script.js" onerror="document.documentElement.classList.remove('sm')"></script>
+<section class="profile" id="profil" aria-labelledby="profil-h">
+    <img src="Img/Walid-portrait.webp" alt="Walid Koujdal" width="880" height="1100" loading="lazy">
+    <div class="bio">
+        <h2 id="profil-h" data-key="bio_h">Simple, utile, bien pensé.</h2>
+        <p data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
+        <p data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
+    </div>
+    <dl class="skills">
+        <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
+        <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT, PHP, Symfony, MySQL, Supabase (PostgreSQL), Stripe</dd></div>
+        <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, React Native, Flutter</dd></div>
+        <div><dt data-key="sk_t">Méthode</dt><dd data-key="sk_d">Git / GitHub, gestion de projet (PMBOK), architecture, tests API, cloud (bases)</dd></div>
+    </dl>
+</section>
+
+<footer class="contact" id="contact">
+    <h2 data-key="contact_h">Une idée, un projet&nbsp;?</h2>
+    <p data-key="contact_d">Racontez-le-moi en deux lignes. Je réponds généralement sous 24 à 48&nbsp;h.</p>
+    <a class="mail" href="mailto:walid.koujdal@gmail.com">walid.koujdal<wbr>@gmail.com</a>
+    <p class="cta">
+        <button type="button" class="btn" id="copy" data-key="copy">Copier l'adresse</button>
+        <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a>
+    </p>
+    <p class="foot">
+        <span>&copy; 2026 Walid Koujdal</span>
+        <a href="https://github.com/w-koujdal" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://fr.linkedin.com/in/walid-koujdal-2a516b27b" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.malt.fr/profile/walidkoujdal" target="_blank" rel="noopener">Malt</a>
+        <a href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
+    </p>
+</footer>
+
+<p id="live" class="sr" aria-live="polite"></p>
+
+<dialog id="gallery" aria-label="Captures">
+    <img id="g-img" alt="">
+    <div class="g-bar">
+        <span id="g-cap"></span>
+        <button type="button" id="g-prev" aria-label="Capture précédente">&#8592;</button>
+        <button type="button" id="g-next" aria-label="Capture suivante">&#8594;</button>
+        <button type="button" id="g-close" data-key="close">Fermer</button>
+    </div>
+</dialog>
+
+<script src="./demos.js"></script>
+<script src="./script.js"></script>
 </body>
 </html>
