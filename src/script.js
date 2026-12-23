@@ -227,7 +227,7 @@ var saved; try { saved = localStorage.lang; } catch (e) { /* idem */ }
 if (saved === 'en') setLang('en');
 if (!CALM) track.classList.add('pre');
 go(Math.max(0, fromHash()), true);
-// Les cartes se déploient quand le logo quitte le centre (2 s, voir « wk-pose »)
+// Les cartes se déploient quand le logo quitte le centre (1,5 s, voir « wk-pose »)
 var pose = $('wk-logo').getAnimations()[0];
-setTimeout(function () { track.classList.remove('pre'); }, pose ? Math.max(50, 2150 - (pose.currentTime || 0)) : 50);
+setTimeout(function () { track.classList.remove('pre'); }, pose ? Math.max(50, 1650 - (pose.currentTime || 0)) : 50);
 })();

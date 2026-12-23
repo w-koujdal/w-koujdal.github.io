@@ -49,9 +49,9 @@ const OPEN=1.12,INTRO=1.65;
 function wk(svg,target,opt={}){
  const q=n=>svg.querySelector('[data-'+n+']'),mi=q('mi'),ma=q('ma'),ni=q('ni'),nh=q('nh');
  const still=matchMedia('(prefers-reduced-motion: reduce)');
- let intro=still.matches||opt.intro===false?INTRO:0,p=0,dir=0,last=0,raf=0,touch=false;
- // site : ouverture de page, WK puis le nom entier, puis repli pendant que « wk-pose » (styles.css) le range
- let ouv=intro<INTRO,o=0;const NOM=.85,REPLI=2.05;
+ let intro=INTRO,p=0,dir=0,last=0,raf=0,touch=false;
+ // site : ouverture de page, WK déjà formé puis le nom entier, puis repli pendant que « wk-pose » (styles.css) le range
+ let ouv=!still.matches,o=0;const NOM=.35,REPLI=1.55;
  function draw(){
   let a='',b='',c='',d='';
   MK.forEach(m=>{if(intro<m.t)return;const s=D(mix(m.g,m.f,out((intro-m.s)/.42)));m.a?b+=s:a+=s;});
@@ -82,7 +82,7 @@ function wk(svg,target,opt={}){
   [target,'focus',()=>{if(target.matches(':focus-visible'))set(true);}],
   [target,'blur',()=>{if(!target.matches(':hover'))set(false);}],[document,'pointerdown',away]];
  if(target)ev.forEach(([el,n,f])=>el.addEventListener(n,f));
- draw();if(intro<INTRO)run();
+ draw();if(ouv)run();
  return {set,stop(){cancelAnimationFrame(raf);if(target)ev.forEach(([el,n,f])=>el.removeEventListener(n,f));}};
 }
 
