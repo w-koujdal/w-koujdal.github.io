@@ -42,6 +42,7 @@ var EN = {
     bio_h: 'Simple, useful, well thought-out.',
     bio_1: 'I started out of curiosity, with HTML, CSS and JavaScript. Today I build complete applications, from the back-end to the interface, with care for accessibility, performance and aesthetics.',
     bio_2: 'I hold an IT Project Coordinator qualification: I can scope a project as well as code it.',
+    inspect: '&lt;/&gt; Inspect',
     sk_t: 'Method', sk_d: 'Git / GitHub, project management (PMBOK), architecture, API testing, cloud (basics)',
     contact_h: 'An idea, a project?', contact_d: 'Tell me about it in two lines. I usually reply within 24 to 48 hours.',
     copy: 'Copy the address', review: 'Leave a Google review'
@@ -202,6 +203,11 @@ function setLang(l) {
     try { localStorage.lang = l; } catch (e) { /* navigation privée : on n'enregistre pas */ }
 }
 langBtn.onclick = function () { setLang(t('en', 'fr')); };
+
+/* ── Clin d'œil : la présentation s'inspecte comme dans les outils de développement ── */
+var face = $('.portrait img'), inspect = $('#inspect');
+new ResizeObserver(function () { $('#size').textContent = Math.round(face.offsetWidth) + ' × ' + Math.round(face.offsetHeight); }).observe(face);
+inspect.onclick = function () { inspect.setAttribute('aria-pressed', $('.profile').classList.toggle('inspect')); };
 
 /* ── Contact ────────────────────────────────────────────── */
 var copy = $('#copy');

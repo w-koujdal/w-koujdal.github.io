@@ -100,7 +100,7 @@
 <a class="skip" href="#projets" data-key="skip">Aller aux projets</a>
 
 <header class="top">
-    <a class="brand" href="#top"><img src="Img/logo.svg" alt="" width="34" height="34">Walid Koujdal</a>
+    <a class="brand" href="#top"><img src="Img/logo.svg" alt="" width="38" height="38">Walid Koujdal</a>
     <nav aria-label="Sections">
         <a href="#projets" data-key="nav_projects">Projets</a>
         <a href="#profil" data-key="nav_profile">À propos</a>
@@ -257,15 +257,18 @@
 </div>
 
 <section class="profile" id="profil" aria-labelledby="profil-h">
-    <img src="Img/Walid-portrait.webp" alt="Walid Koujdal" width="880" height="1100" loading="lazy">
+    <div class="portrait">
+        <img src="Img/Walid-portrait.webp" alt="Walid Koujdal" width="880" height="1100" loading="lazy">
+        <p class="tip"><code>img<b>.walid</b> <span id="size"></span></code> <button type="button" id="inspect" aria-pressed="false" data-key="inspect">&lt;/&gt; Inspecter</button></p>
+    </div>
     <div class="bio">
-        <h2 id="profil-h" data-key="bio_h">Simple, utile, bien pensé.</h2>
-        <p data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
-        <p data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
-        <p class="cta"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
+        <h2 id="profil-h" data-tag="h2.philosophie" data-key="bio_h">Simple, utile, bien pensé.</h2>
+        <p data-tag="p.parcours" data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
+        <p data-tag="p.diplome" data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
+        <p class="cta" data-tag="p.liens"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
         <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a></p>
     </div>
-    <dl class="skills">
+    <dl class="skills" data-tag="dl.competences">
         <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
         <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT, PHP, Symfony, MySQL, Supabase (PostgreSQL), Stripe</dd></div>
         <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, React Native, Flutter</dd></div>

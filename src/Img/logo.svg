@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" fill="#0D0D0D"/>
-  <rect x="36" y="36" width="7" height="7" fill="#B87520"/>
-  <text x="24" y="30"
-    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
-    font-weight="900"
-    font-size="22"
-    text-anchor="middle"
-    letter-spacing="-1"
-    fill="#F3EFE6">W<tspan fill="#B87520">K</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Le dernier montant du W sert de barre au K, dont les bras dessinent un chevron de code -->
+  <rect width="64" height="64" rx="15" fill="#15161A"/>
+  <clipPath id="c"><path d="M0 17h64v30H0z"/></clipPath>
+  <g transform="translate(2.200 2.200) scale(.93)"><g clip-path="url(#c)" fill="none">
+    <path d="M7 10L16.500 47L25 22L33.500 47V10" stroke="#fff" stroke-width="6.500" stroke-linejoin="bevel"/>
+    <path d="M59 11L41.500 32L59 53" stroke="#E0913A" stroke-width="7"/>
+  </g></g>
 </svg>
