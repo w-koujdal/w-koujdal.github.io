@@ -77,8 +77,29 @@ html:not(.js) .demo { min-height: 0; }
 
 .demo {
     position: relative; min-height: clamp(410px, calc(100svh - 315px), 520px); display: grid;
-    border-radius: 14px; background: #fff; color: #17171a; overflow: hidden; --line: #dcdce2;
+    border-radius: 14px; background: color-mix(in srgb, var(--bg) 30%, #0b0b0d); color: #17171a; overflow: hidden; --line: #dcdce2;
 }
+/* Le vrai produit, puis la mini-démo par-dessus */
+.real, .try { grid-area: 1 / 1; min-width: 0; }
+.real { display: grid; grid-template-rows: 1fr auto; }
+.pics { position: relative; overflow: hidden; transition: filter .5s, transform .7s var(--ease), opacity .5s; }
+.wide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; transition: opacity .9s; }
+.wide.on { opacity: 1; }
+.phones { position: absolute; inset: 0; display: flex; justify-content: center; gap: 3.2%; padding: 26px 4% 0; }
+.tall { width: 22%; height: auto; align-self: flex-start; border-radius: 16px; box-shadow: 0 0 0 5px #0b0b0d, 0 0 0 6px #6b6b75, 0 18px 40px rgba(0, 0, 0, .5); }
+#berbercandy .wide { object-position: 0 0; }
+.phones.beside { justify-content: flex-end; padding: 15% 4% 0 0; }
+.tag { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; padding: .7rem .8rem .7rem 1.2rem; background: #0b0b0d; color: #fff; --focus: #fff; }
+.tag b { margin-right: .4rem; }
+.tag button { flex: none; min-height: 46px; padding: .5rem 1.1rem; border-radius: var(--r); font-weight: 750; background: var(--pop); color: #0b0b0d; transition: transform .25s var(--ease); }
+.tag button:hover { transform: translateY(-2px); }
+.play .tag { visibility: hidden; }
+.play .pics { grid-row: 1 / 3; grid-column: 1; filter: blur(3px) brightness(.62); transform: scale(1.03); }
+.try { position: relative; z-index: 1; margin: 1.3rem clamp(1.3rem, 3.4vw, 3rem) 1.5rem; display: grid; grid-template-rows: auto 1fr; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 2px #0b0b0d, 0 24px 60px rgba(0, 0, 0, .55); animation: open .5s var(--ease); }
+@keyframes open { from { transform: translateY(40px) scale(.96); opacity: 0; } }
+.strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .5rem 0 1.2rem; background: #0b0b0d; color: #fff; font-weight: 650; --focus: #fff; }
+.strip button { min-height: 44px; padding: 0 .8rem; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+.win { position: relative; display: grid; background: #fff; min-width: 0; }
 .info { display: grid; grid-template-columns: 5fr 6fr; gap: 1.2rem clamp(1.5rem, 3vw, 3rem); padding-top: 1.3rem; }
 .info h2 { font-size: clamp(1.45rem, 2vw, 1.95rem); margin-bottom: 1rem; }
 .info p + p { margin-top: .7rem; }
@@ -94,7 +115,7 @@ html:not(.js) .demo { min-height: 0; }
 .demo input[type="search"], .demo input[type="text"] { width: 100%; min-height: 50px; padding: .5rem 1rem; border: 2px solid currentColor; border-radius: var(--r); background: transparent; font-size: 1.1rem; }
 
 /* Prestly */
-.d-prestly { display: grid; grid-template-columns: 215px 1fr; background: #17150F; color: #FFF7DD; --on: #FFC800; --on-ink: #15120A; --focus: #FFC800; }
+.d-prestly { display: grid; grid-template-columns: 185px 1fr; background: #17150F; color: #FFF7DD; --on: #FFC800; --on-ink: #15120A; --focus: #FFC800; }
 .d-prestly .side { padding: 1.2rem; display: flex; flex-direction: column; gap: .8rem; }
 .d-prestly .side strong { font-size: 1.1rem; line-height: 1.2; }
 .d-prestly .chip { width: 100%; }
@@ -251,6 +272,8 @@ html:not(.js) .demo { min-height: 0; }
     .tabs [aria-selected="true"] b { font-stretch: 112%; }
     .panels, [role="tabpanel"] { scroll-margin-top: 66px; }
     .demo { min-height: 0; margin: 0 calc(var(--pad) * -.45); }
+    .pics { aspect-ratio: 16 / 10; }
+    .try { margin: .8rem .6rem 1rem; }
     .offer-list { grid-template-columns: 1fr; gap: 2.2rem; }
     .price { font-size: 3.4rem; }
 }
@@ -270,6 +293,13 @@ html:not(.js) .demo { min-height: 0; }
     .snaps { grid-template-columns: 1fr 1fr; }
     .d-sens .chip:nth-child(n+5) { display: none; }
     .packet { min-height: 6.5rem; }
+    .tag { flex-wrap: wrap; padding: .8rem 1rem 1rem; }
+    .tag button { width: 100%; }
+    .pics:has(.phones:not(.beside)) { aspect-ratio: 1; }
+    .phones:not(.beside) { gap: 6%; }
+    .phones:not(.beside) .tall { width: 41%; }
+    .phones:not(.beside) .tall:nth-child(n+3) { display: none; }
+    .strip { padding-left: 1rem; line-height: 1.25; }
     .todo { grid-template-columns: 1fr; }
     .d-fait { min-height: 440px; }
     .shelves { grid-template-columns: repeat(3, 1fr); gap: 1rem .8rem; }

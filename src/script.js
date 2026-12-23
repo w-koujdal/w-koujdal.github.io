@@ -46,15 +46,15 @@ var EN = {
     copy: 'Copy the address', review: 'Leave a Google review'
 };
 
-// [fichier dans Img/, légende fr, légende en]
+// [fichier dans Img/, légende fr, légende en, 1 si capture de téléphone]
 var SHOTS = {
     prestly: [['prestly', 'Page d\'accueil', 'Landing page'], ['prestly-dashboard', 'Tableau de bord', 'Dashboard'], ['prestly-devis-ia', 'Devis généré par IA', 'AI-generated quote'], ['prestly-devis-detail', 'Détail d\'un devis', 'Quote detail'], ['prestly-factures', 'Factures', 'Invoices']],
-    berbercandy: [['berbercandy', 'Page d\'accueil', 'Home page'], ['berbercandy-formulaire', 'Le message s\'écrit en direct', 'The message writes itself'], ['berbercandy-mobile-1', 'Accueil mobile', 'Mobile home'], ['berbercandy-mobile-2', 'Plats et quantités', 'Dishes and quantities'], ['berbercandy-mobile-3', 'Message prêt à envoyer', 'Message ready to send'], ['berbercandy-mobile-4', 'Les plateaux', 'The platters']],
-    trieur: [['trieur-tri', 'Tri automatique', 'Sorted automatically'], ['trieur-recherche', 'Recherche dans les images', 'Search inside images'], ['trieur-detail', 'Mots surlignés, contacts cliquables', 'Words highlighted, contacts tappable'], ['trieur-nettoyage', 'Nettoyage en un appui', 'One-tap cleanup']],
+    berbercandy: [['berbercandy', 'Page d\'accueil', 'Home page'], ['berbercandy-formulaire', 'Le message s\'écrit en direct', 'The message writes itself'], ['berbercandy-mobile-1', 'Accueil mobile', 'Mobile home', 1], ['berbercandy-mobile-2', 'Plats et quantités', 'Dishes and quantities', 1], ['berbercandy-mobile-3', 'Message prêt à envoyer', 'Message ready to send', 1], ['berbercandy-mobile-4', 'Les plateaux', 'The platters', 1]],
+    trieur: [['trieur-tri', 'Tri automatique', 'Sorted automatically', 1], ['trieur-recherche', 'Recherche dans les images', 'Search inside images', 1], ['trieur-detail', 'Mots surlignés, contacts cliquables', 'Words highlighted, contacts tappable', 1], ['trieur-nettoyage', 'Nettoyage en un appui', 'One-tap cleanup', 1]],
     trieurpc: [['trieurpc-recherche', 'Recherche dans les fichiers du PC', 'Searching the PC\'s files']],
-    fait: [['fait-bienvenue', 'Choisir ses tâches', 'Pick your tasks'], ['fait-accueil', 'Un appui, c\'est noté', 'One tap, it\'s logged'], ['fait-je-sors', 'Check-list « Je sors »', '“Heading out” checklist']],
-    sortilivres: [['grimoires-accueil', 'Accueil, bestiaire et niveaux', 'Home, bestiary and levels'], ['grimoires-partie', 'Le phénix se libère', 'The phoenix breaks free']],
-    sens: [['mesnotes-liste', 'Mes notes', 'Notes list'], ['mesnotes-recherche', 'Recherche sémantique', 'Semantic search'], ['mesnotes-note', 'Édition d\'une note', 'Note editor'], ['mesnotes-corbeille', 'Corbeille', 'Trash']]
+    fait: [['fait-bienvenue', 'Choisir ses tâches', 'Pick your tasks', 1], ['fait-accueil', 'Un appui, c\'est noté', 'One tap, it\'s logged', 1], ['fait-je-sors', 'Check-list « Je sors »', '“Heading out” checklist', 1]],
+    sortilivres: [['grimoires-accueil', 'Accueil, bestiaire et niveaux', 'Home, bestiary and levels', 1], ['grimoires-partie', 'Le phénix se libère', 'The phoenix breaks free', 1]],
+    sens: [['mesnotes-liste', 'Mes notes', 'Notes list', 1], ['mesnotes-recherche', 'Recherche sémantique', 'Semantic search', 1], ['mesnotes-corbeille', 'Corbeille', 'Trash', 1]]
 };
 
 function $(s, c) { return (c || document).querySelector(s); }
@@ -67,15 +67,48 @@ function say(s) { live.textContent = s; }
 /* ── Projets ────────────────────────────────────────────── */
 var bench = $('.bench'), tabs = $$('[role="tab"]'), strip = $('.tabs'), current = null, cleanup = null;
 function idOf(tab) { return tab.getAttribute('aria-controls'); }
+// Le vrai produit d'abord : captures larges en fondu, captures de téléphone côte à côte.
+// La mini-démo s'ouvre par-dessus, à la demande.
+var playing = false, fade = 0;
 function mount() {
     if (cleanup) cleanup();
-    cleanup = window.DEMOS[current]($('#' + current + ' .demo'), t, say) || null;
+    cleanup = null; clearInterval(fade);
+    var stage = $('#' + current + ' .demo'), shots = SHOTS[current], name = $('#tab-' + current + ' b').textContent;
+    function img(s, cls) { return '<img class="' + cls + '" src="Img/' + s[0] + '.webp" alt="' + name + t(' : ', ': ') + t(s[1], s[2]).replace(/"/g, '&quot;') + '">'; }
+    var wide = shots.filter(function (s) { return !s[3]; }), tall = shots.filter(function (s) { return s[3]; });
+    stage.innerHTML = '<div class="real"><div class="pics">' + wide.map(function (s) { return img(s, 'wide'); }).join('')
+        + (tall.length ? '<div class="phones' + (wide.length ? ' beside' : '') + '">' + tall.slice(wide.length ? 1 : 0, wide.length ? 2 : 4).map(function (s) { return img(s, 'tall'); }).join('') + '</div>' : '')
+        + '</div><div class="tag"><p></p><button type="button" class="try-btn">' + t('Essayer la mini-démo', 'Try the mini demo') + '</button></div></div>'
+        + '<div class="try" hidden><div class="strip"><p>' + t('Mini-démo simplifiée, le vrai produit est derrière', 'Simplified mini demo, the real product is behind') + '</p><button type="button" class="back">' + t('Fermer', 'Close') + '</button></div><div class="win"></div></div>';
+    var slides = $$('.wide', stage), cap = $('.tag p', stage), i = 0, turns = 0;
+    function show() {
+        slides.forEach(function (el, k) { el.classList.toggle('on', k === i); el.setAttribute('aria-hidden', k !== i); });
+        cap.innerHTML = '<b>' + name + t(' en vrai', ', for real') + '</b>' + (wide.length ? ' ' + t(wide[i][1], wide[i][2]) : '');
+    }
+    show();
+    // Un seul tour de fondu, puis retour à la première image : rien ne bouge sans fin
+    if (slides.length > 1 && !CALM) fade = setInterval(function () {
+        i = (i + 1) % slides.length; show();
+        if (++turns >= slides.length) clearInterval(fade);
+    }, 2800);
+    function open(focus) {
+        playing = true; stage.classList.add('play'); $('.try', stage).hidden = false; $('.tag', stage).inert = true;
+        cleanup = window.DEMOS[current]($('.win', stage), t, say) || null;
+        if (focus) $('.back', stage).focus({ preventScroll: true });
+    }
+    $('.try-btn', stage).onclick = function () { open(true); };
+    $('.back', stage).onclick = function () {
+        if (cleanup) cleanup();
+        cleanup = null; playing = false; stage.classList.remove('play'); $('.try', stage).hidden = true; $('.win', stage).innerHTML = '';
+        $('.tag', stage).inert = false; $('.try-btn', stage).focus({ preventScroll: true });
+    };
+    if (playing) open(false);
 }
 function select(tab, animate) {
     var id = idOf(tab), panel = $('#' + id);
     if (id === current) return;
     if (current) { if (cleanup) cleanup(); cleanup = null; $('#' + current).classList.remove('on'); $('#' + current + ' .demo').innerHTML = ''; }
-    current = id;
+    current = id; playing = false; $('#' + id + ' .demo').classList.remove('play');
     tabs.forEach(function (b) { var on = b === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     var old = getComputedStyle(bench).backgroundColor;
     ['--bg', '--ink', '--pop'].forEach(function (v) { root.style.setProperty(v, panel.style.getPropertyValue(v)); });
