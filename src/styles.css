@@ -76,8 +76,14 @@ h1 { font-size: clamp(2.15rem, 4.1vw, 3.7rem); font-weight: 760; letter-spacing:
 @media (min-width: 1001px) {
     .info { width: calc(var(--w) * .36); transition: opacity .4s; }
     .slide[inert] { grid-template-columns: 0% 100%; }
-    .slide[inert] .info { opacity: 0; }
+    .slide[inert] :is(.info, .big) { opacity: 0; }
+    #prestly :is(.shot, .big) { grid-area: 1 / 2; }
 }
+/* Prestly seulement : le bandeau qui montre la taille du projet */
+.big { align-self: end; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .4rem 1.2rem; padding: .8rem 1.4rem; background: var(--ink); color: #fff; transition: opacity .4s; }
+.big strong { font-size: 1.12rem; line-height: 1.2; color: var(--stage); }
+.big p { font-size: .92rem; line-height: 1.2; white-space: nowrap; }
+.big b { display: block; font-size: 1.75rem; font-weight: 760; line-height: 1.05; letter-spacing: -.03em; }
 .drag .slide, .drag .phone { transition: none; }
 .slide[inert] { pointer-events: none; }
 .slide.far { opacity: 0; visibility: hidden; }
@@ -305,6 +311,10 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
 @media (max-width: 1000px) {
     .slide { width: min(640px, 100vw - 3.4rem); height: auto; grid-template-columns: 1fr; grid-template-rows: auto 1fr; transform: translateX(calc(var(--d, 0) * (100% + 12px))); }
     .shot { order: -1; aspect-ratio: 16 / 11; }
+    #prestly { grid-template-rows: auto auto 1fr; }
+    .big { order: -1; flex-wrap: wrap; padding: .7rem 1.3rem; }
+    .big strong { width: 100%; }
+    .big b { font-size: 1.45rem; }
     .info { justify-content: flex-start; padding: 1.2rem 1.3rem 1rem; }
     .acts { flex-direction: row; flex-wrap: wrap; }
     .apps .phone { top: 7%; }
@@ -337,6 +347,8 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
     .lead { font-size: 1.05rem; }
     .info h2 { font-size: 1.9rem; }
     .sum { margin: .5rem 0 1rem; font-size: 1.05rem; }
+    .big { gap: .4rem .5rem; padding: .7rem 1rem; }
+    .big p { font-size: .85rem; }
     .acts { width: 100%; }
     .acts .btn { flex: 1 1 auto; padding: .5rem .8rem; }
     .phone { border-width: 4px; border-radius: 15px; }

@@ -13,6 +13,8 @@ var EN = {
     name_sorti: 'Spellshelf',
     k_berber: 'Website for a caterer', k_prestly: 'Online software for craftspeople', k_trieur: 'Android app', k_fait: 'Android app', k_pc: 'Windows software', k_sens: 'Android app', k_sorti: 'Android game',
     try: 'Try the mini demo', more: 'Details and screenshots', demo_note: 'Simplified version: the real product does more.', visit: 'Visit the site', code: 'View the code', play: 'Play on Android', close: 'Close',
+    big_h: 'My biggest project', big_web: '<b>82</b> web pages', big_app: '<b>27</b> mobile screens', big_git: '<b>472</b> commits',
+    prestly_n: 'My biggest project, started in May 2026: 82 web pages, a 27-screen mobile app, 472 commits (saved changes to the code) and 51 automated test files.',
     prestly_h: 'A craftsman\'s quote, written in seconds',
     prestly_d: 'Management SaaS for independent building trade craftsmen: AI-generated quotes with pricing rules for 8 trades, e-signature, payment tracking, automated client reviews and a mobile app. 10 sign-ups in December 2026.',
     prestly_t: 'Under the hood: isolated multi-tenant architecture (Postgres RLS), strict CSP, AES-256-GCM encrypted backups.',
