@@ -313,8 +313,17 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
     .js .brand wk-logo { --zoom: 2.4; }
     .brand { width: 100px; }   /* ouvert, le logo passe par-dessus le menu au lieu de le pousser */
     .brand.open ~ * { opacity: 0; visibility: hidden; }
-    .offer-list { grid-template-columns: 1fr; }
-    .offer .btn { align-self: flex-start; }
+    /* Les trois tarifs dans une seule carte, pour tenir sur un écran de téléphone */
+    .offer-list { grid-template-columns: 1fr; gap: 0; margin-top: .8rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .offer { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: .6rem; padding: .8rem 1rem .1rem; border: 0; border-radius: 0; background: none; }
+    .offer + .offer { border-top: 1px solid var(--line); }
+    .offer h3 { font-size: 1.08rem; }
+    .price { margin: 0; font-size: 1.4rem; }
+    .price small { font-size: .95rem; }
+    .offer p:not(.price) { grid-column: 1 / -1; margin: .2rem 0 0; font-size: .95rem; line-height: 1.4; }
+    .offer .btn { grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+    .offer .btn:hover { background: none; color: var(--ink); }
+    .fine { margin-top: .4rem; font-size: .95rem; }
     .det { grid-template-columns: 1fr; }
     #g-img { height: 44svh; }
     .portrait { grid-row: auto; }
