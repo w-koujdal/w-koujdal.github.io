@@ -103,8 +103,8 @@
     <a class="brand" href="#top"><img src="Img/logo.svg" alt="" width="34" height="34">Walid Koujdal</a>
     <nav aria-label="Sections">
         <a href="#projets" data-key="nav_projects">Projets</a>
-        <a href="#offres" data-key="nav_offers">Tarifs</a>
         <a href="#profil" data-key="nav_profile">À propos</a>
+        <a href="#offres" data-key="nav_offers">Tarifs</a>
     </nav>
     <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
     <a class="btn" href="#contact" data-key="nav_contact">Me contacter</a>
@@ -256,18 +256,35 @@
     </section>
 </div>
 
+<section class="profile" id="profil" aria-labelledby="profil-h">
+    <img src="Img/Walid-portrait.webp" alt="Walid Koujdal" width="880" height="1100" loading="lazy">
+    <div class="bio">
+        <h2 id="profil-h" data-key="bio_h">Simple, utile, bien pensé.</h2>
+        <p data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
+        <p data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
+        <p class="cta"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
+        <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a></p>
+    </div>
+    <dl class="skills">
+        <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
+        <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT, PHP, Symfony, MySQL, Supabase (PostgreSQL), Stripe</dd></div>
+        <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, React Native, Flutter</dd></div>
+        <div><dt data-key="sk_t">Méthode</dt><dd data-key="sk_d">Git / GitHub, gestion de projet (PMBOK), architecture, tests API, cloud (bases)</dd></div>
+    </dl>
+</section>
+
 <section class="offers" id="offres" aria-labelledby="offres-h">
     <h2 id="offres-h" data-key="offers_h">Tarifs</h2>
     <div class="offer-list">
         <div class="offer">
             <h3 data-key="o1_n">Petit site</h3>
-            <p class="price" data-key="o1_p">390&nbsp;€</p>
-            <p data-key="o1_d">Une page adaptée au mobile, avec un formulaire ou un lien Instagram. Mise en ligne et une série de retouches comprises.</p>
-            <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Petit%20site%20(390%20%E2%82%AC)" data-key="o1_a">Demander un petit site</a>
+            <p class="price" data-key="o1_p"><small>dès</small> 300&nbsp;€</p>
+            <p data-key="o1_d">Une page adaptée au mobile, avec un formulaire ou un lien Instagram. Mise en ligne, une série de retouches et suivi compris.</p>
+            <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Petit%20site" data-key="o1_a">Demander un petit site</a>
         </div>
         <div class="offer">
             <h3 data-key="o2_n">Site complet</h3>
-            <p class="price" data-key="o2_p"><small>dès</small> 700&nbsp;€</p>
+            <p class="price" data-key="o2_p"><small>dès</small> 500&nbsp;€</p>
             <p data-key="o2_d">Plusieurs pages, un contenu plus travaillé et le référencement Google. Mise en ligne comprise.</p>
             <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Site%20complet" data-key="o2_a">Demander un site complet</a>
         </div>
@@ -280,23 +297,6 @@
     </div>
     <p class="fine"><span data-key="offers_fine">Nom de domaine non compris.</span> <a href="https://www.malt.fr/profile/walidkoujdal" target="_blank" rel="noopener" data-key="offers_malt">Me réserver sur Malt</a></p>
 </section>
-
-<section class="profile" id="profil" aria-labelledby="profil-h">
-    <img src="Img/Walid-portrait.webp" alt="Walid Koujdal" width="880" height="1100" loading="lazy">
-    <div class="bio">
-        <h2 id="profil-h" data-key="bio_h">Simple, utile, bien pensé.</h2>
-        <p data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
-        <p data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
-        <p class="cta"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a></p>
-    </div>
-    <dl class="skills">
-        <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
-        <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT, PHP, Symfony, MySQL, Supabase (PostgreSQL), Stripe</dd></div>
-        <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, React Native, Flutter</dd></div>
-        <div><dt data-key="sk_t">Méthode</dt><dd data-key="sk_d">Git / GitHub, gestion de projet (PMBOK), architecture, tests API, cloud (bases)</dd></div>
-    </dl>
-</section>
-
 </main>
 
 <footer class="contact" id="contact">
@@ -305,7 +305,6 @@
     <p class="cta">
         <a class="btn" href="mailto:walid.koujdal@gmail.com">walid.koujdal@gmail.com</a>
         <button type="button" class="btn line" id="copy" data-key="copy">Copier l'adresse</button>
-        <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a>
     </p>
     <p class="foot">
         <span>&copy; 2026 Walid Koujdal</span>
