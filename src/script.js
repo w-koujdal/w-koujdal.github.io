@@ -47,7 +47,7 @@ var EN = {
     bio_2: 'I hold an IT Project Coordinator qualification: I can scope a project as well as code it.',
     inspect: '&lt;/&gt; Inspect',
     sk_t: 'Method', sk_d: 'Git / GitHub, project management (PMBOK), architecture, API testing, cloud (basics)',
-    contact_h: 'An idea, a project?', contact_d: 'Tell me about it in two lines. I usually reply within 24 to 48 hours.',
+    contact_h: 'An idea, a project?', contact_d: 'Tell me about it in two lines. I usually reply within the day.',
     copy: 'Copy the address', review: 'Leave a Google review'
 };
 
