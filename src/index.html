@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Walid Koujdal — Développeur web et mobile, sites et apps sur mesure</title>
     <meta name="description" content="Walid Koujdal, développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android, du design à la mise en ligne. 7 projets à essayer directement sur la page.">
-    <meta name="theme-color" content="#FFC800">
+    <meta name="theme-color" content="#F4ECE1">
     <link rel="icon" type="image/svg+xml" href="Img/logo.svg">
     <link rel="icon" type="image/png" href="Img/favicon.png">
     <link rel="canonical" href="https://w-koujdal.github.io/">
@@ -13,14 +13,14 @@
     <meta property="og:url" content="https://w-koujdal.github.io/">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Walid Koujdal">
-    <meta property="og:title" content="Walid Koujdal — Je crée des sites et des apps. Essayez-les.">
+    <meta property="og:title" content="Walid Koujdal — Je crée votre site web ou votre application.">
     <meta property="og:description" content="Sites pour commerçants et artisans, SaaS et applications Android. 7 projets à essayer directement sur la page.">
     <meta property="og:image" content="https://w-koujdal.github.io/Img/partage.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Posé avant le rendu : sans JavaScript, les 7 projets s'affichent à la suite -->
+    <!-- Posé avant le rendu : sans JavaScript, les 7 projets défilent à l'horizontale -->
     <script>document.documentElement.classList.add('js');</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,187 +99,183 @@
 <body>
 <a class="skip" href="#projets" data-key="skip">Aller aux projets</a>
 
-<div class="bench" id="top">
-    <header class="top">
-        <a class="brand" href="#top">Walid Koujdal</a>
-        <nav aria-label="Sections">
-            <a href="#offres" data-key="nav_offers">Prix</a>
-            <a href="#profil" data-key="nav_profile">Profil</a>
-            <a href="#contact" data-key="nav_contact">Contact</a>
-        </nav>
-        <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
-    </header>
+<header class="top">
+    <a class="brand" href="#top"><img src="Img/logo.svg" alt="" width="34" height="34">Walid Koujdal</a>
+    <nav aria-label="Sections">
+        <a href="#projets" data-key="nav_projects">Projets</a>
+        <a href="#offres" data-key="nav_offers">Tarifs</a>
+        <a href="#profil" data-key="nav_profile">À propos</a>
+    </nav>
+    <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
+    <a class="btn" href="#contact" data-key="nav_contact">Me contacter</a>
+</header>
 
-    <main>
-    <section class="work" id="projets" aria-labelledby="titre">
-        <div class="pitch">
-            <h1 id="titre" data-key="h1">Je crée des sites et des apps. Essayez&#8209;les.</h1>
-            <p class="lead" data-key="lead">Développeur web et mobile. Sites pour commerçants et artisans, SaaS, applications Android&nbsp;: je m'occupe de tout, du design à la mise en ligne.</p>
-            <p class="cta">
-                <a class="btn" href="#contact" data-key="cta_contact">Parler de votre projet</a>
-                <a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
-            </p>
-        </div>
+<main id="top">
+<div class="hero">
+    <div class="pitch">
+        <h1 data-key="h1">Je crée votre site web ou votre&nbsp;application.</h1>
+        <p class="lead" data-key="lead">Développeur web et mobile, je m'occupe de tout, du design à la mise en ligne.</p>
+        <p class="cta">
+            <a class="btn" href="#contact" data-key="cta_contact">Parler de votre projet</a>
+            <a class="btn line" href="#offres" data-key="cta_offers">Voir les tarifs</a>
+        </p>
+    </div>
 
-        <div class="tabs" role="tablist" aria-label="Projets" data-label="tabs_label">
-            <button type="button" role="tab" id="tab-prestly" aria-controls="prestly"><b>Prestly</b><span data-key="st_prestly">SaaS en ligne</span></button>
-            <button type="button" role="tab" id="tab-berbercandy" aria-controls="berbercandy"><b>Berber Candy</b><span data-key="st_berber">Site client</span></button>
-            <button type="button" role="tab" id="tab-trieur" aria-controls="trieur"><b>Trieur</b><span>Open source</span></button>
-            <button type="button" role="tab" id="tab-trieurpc" aria-controls="trieurpc"><b>Trieur PC</b><span>Open source</span></button>
-            <button type="button" role="tab" id="tab-fait" aria-controls="fait"><b>Fait&nbsp;?</b><span>Android</span></button>
-            <button type="button" role="tab" id="tab-sortilivres" aria-controls="sortilivres"><b data-key="name_sorti">Sortilivres</b><span>Google Play</span></button>
-            <button type="button" role="tab" id="tab-sens" aria-controls="sens"><b>Sens</b><span>Android</span></button>
-        </div>
-
-        <div class="panels">
-            <article id="prestly" role="tabpanel" aria-labelledby="tab-prestly" style="--bg:#FFC800;--ink:#15120A;--pop:#FFC800">
-                <div class="demo"><noscript><img src="Img/prestly.webp" alt="Page d'accueil de Prestly" loading="lazy"></noscript></div>
+    <section class="reel" id="projets" aria-roledescription="carrousel" aria-label="Projets">
+        <div class="track">
+            <article class="slide" id="berbercandy" style="--tint:#F4ECE1;--stage:#DCCBB0">
                 <div class="info">
-                    <div>
-                        <h2 data-key="prestly_h">Le devis d'un artisan, écrit en quelques secondes</h2>
-                        <p class="links">
-                            <a class="btn" href="https://prestly.fr" target="_blank" rel="noopener">prestly.fr</a>
-                            <button type="button" class="btn line" data-shots="prestly" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
-                        <p data-key="prestly_d">SaaS de gestion pour artisans du bâtiment indépendants&nbsp;: devis générés par IA avec les règles de chiffrage de 8 métiers, signature électronique, suivi des paiements, avis clients automatisés et app mobile. 10 inscrits en décembre 2026.</p>
-                        <p data-key="prestly_t">Sous le capot&nbsp;: architecture multi-tenant isolée (RLS Postgres), CSP stricte, sauvegardes chiffrées AES-256-GCM.</p>
-                        <p class="stack">Next.js 16, React Native, Supabase, Stripe, IA</p>
-                    </div>
-                </div>
-            </article>
-
-            <article id="berbercandy" role="tabpanel" aria-labelledby="tab-berbercandy" style="--bg:#1A2236;--ink:#F6EEDF;--pop:#E3BE6B">
-                <div class="demo"><noscript><img src="Img/berbercandy.webp" alt="Page d'accueil de Berber Candy" loading="lazy"></noscript></div>
-                <div class="info">
-                    <div>
-                        <h2 data-key="berber_h">Une commande Instagram complète, prête en une minute</h2>
-                        <p class="links">
-                            <a class="btn" href="https://berber-candy.vercel.app/" target="_blank" rel="noopener" data-key="visit">Voir le site</a>
-                            <button type="button" class="btn line" data-shots="berbercandy" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
+                    <p class="kind" data-key="k_berber">Site pour un traiteur</p>
+                    <h2>Berber Candy</h2>
+                    <p class="sum" data-key="berber_h">Une commande Instagram complète, prête en une minute</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                        <a class="btn line" href="https://berber-candy.vercel.app/" target="_blank" rel="noopener" data-key="visit">Voir le site</a>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
                         <p data-key="berber_d">Site d'un traiteur artisanal qui ne prend ses commandes que par message. Le client choisit l'événement et les plats, le message s'écrit tout seul, un clic le copie et ouvre Instagram. Le traiteur reçoit un brief complet au lieu de dix allers-retours.</p>
                         <p data-key="berber_t">Direction artistique inspirée du zellige, photos AVIF/WebP, SEO complet (données structurées, Search Console, IndexNow), accessibilité mobile.</p>
                         <p class="stack">HTML, CSS, JavaScript, SEO, Vercel</p>
                     </div>
                 </div>
+                <div class="shot web"><div class="tilt"><div class="browser"><p aria-hidden="true">berber-candy.vercel.app</p><img class="page" src="Img/berbercandy.webp" alt="Berber Candy" draggable="false"></div><img class="phone" src="Img/berbercandy-mobile-3.webp" alt="" draggable="false"></div></div>
             </article>
-
-            <article id="trieur" role="tabpanel" aria-labelledby="tab-trieur" style="--bg:#B8B2FF;--ink:#14112B;--pop:#B8B2FF">
-                <div class="demo"><noscript><img src="Img/trieur-recherche.webp" alt="Recherche dans Trieur" loading="lazy"></noscript></div>
+            <article class="slide" id="prestly" style="--tint:#F8F3E3;--stage:#EBDDB2">
                 <div class="info">
-                    <div>
-                        <h2 data-key="trieur_h">Retrouver une capture par le texte qu'elle contient</h2>
-                        <p class="links">
-                            <a class="btn" href="https://github.com/w-koujdal/trieur" target="_blank" rel="noopener" data-key="code">Voir le code</a>
-                            <button type="button" class="btn line" data-shots="trieur" data-key="shots">Voir les captures</button>
-                        </p>
+                    <p class="kind" data-key="k_prestly">Logiciel en ligne pour artisans</p>
+                    <h2>Prestly</h2>
+                    <p class="sum" data-key="prestly_h">Le devis d'un artisan, écrit en quelques secondes</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                        <a class="btn line" href="https://prestly.fr" target="_blank" rel="noopener" data-key="visit">Voir le site</a>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
+                        <p data-key="prestly_d">SaaS de gestion pour artisans du bâtiment indépendants&nbsp;: devis générés par IA avec les règles de chiffrage de 8 métiers, signature électronique, suivi des paiements, avis clients automatisés et app mobile. 10 inscrits en décembre 2026.</p>
+                        <p data-key="prestly_t">Sous le capot&nbsp;: architecture multi-tenant isolée (RLS Postgres), CSP stricte, sauvegardes chiffrées AES-256-GCM.</p>
+                        <p class="stack">Next.js 16, React Native, Supabase, Stripe, IA</p>
                     </div>
-                    <div>
+                </div>
+                <div class="shot web solo"><div class="tilt"><div class="browser"><p aria-hidden="true">prestly.fr</p><img class="page" src="Img/prestly.webp" alt="Prestly" draggable="false"></div></div></div>
+            </article>
+            <article class="slide" id="trieur" style="--tint:#F0EEFA;--stage:#CFC9F0">
+                <div class="info">
+                    <p class="kind" data-key="k_trieur">Application Android</p>
+                    <h2>Trieur</h2>
+                    <p class="sum" data-key="trieur_h">Retrouver une capture par le texte qu'elle contient</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                        <a class="btn line" href="https://github.com/w-koujdal/trieur" target="_blank" rel="noopener" data-key="code">Voir le code</a>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
                         <p data-key="trieur_d">App Android qui cherche dans les captures, photos et PDF. La lecture du texte (OCR) tourne entièrement sur le téléphone&nbsp;: rien ne part sur Internet. Tri automatique par catégorie et nettoyage guidé des codes expirés, doublons et vieilles captures.</p>
                         <p data-key="trieur_t">Licence MIT, tests unitaires, échanges chiffrés entre appareils du même Wi-Fi (ECDH P-256 + AES-256-GCM). En français et en anglais.</p>
                         <p class="stack">Kotlin, Jetpack Compose, Room FTS4, ML Kit</p>
                     </div>
                 </div>
+                <div class="shot apps n3"><div class="tilt"><img class="phone" src="Img/trieur-tri.webp" alt="Trieur" draggable="false" loading="lazy"><img class="phone" src="Img/trieur-recherche.webp" alt="" draggable="false" loading="lazy"><img class="phone" src="Img/trieur-detail.webp" alt="" draggable="false" loading="lazy"></div></div>
             </article>
-
-            <article id="trieurpc" role="tabpanel" aria-labelledby="tab-trieurpc" style="--bg:#4C9BFF;--ink:#04142B;--pop:#7DB6FF">
-                <div class="demo"><noscript><img src="Img/trieurpc-recherche.webp" alt="Recherche dans Trieur PC" loading="lazy"></noscript></div>
+            <article class="slide" id="fait" style="--tint:#E9F5EE;--stage:#BDE0CB">
                 <div class="info">
-                    <div>
-                        <h2 data-key="pc_h">Chercher dans son PC depuis son téléphone</h2>
-                        <p class="links">
-                            <a class="btn" href="https://github.com/w-koujdal/trieur-pc" target="_blank" rel="noopener" data-key="code">Voir le code</a>
-                            <button type="button" class="btn line" data-shots="trieurpc" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
-                        <p data-key="pc_d">Le compagnon Windows de Trieur&nbsp;: le téléphone cherche dans les fichiers du PC, et inversement, sur le même Wi-Fi. Livré dans un simple .exe autonome, sans navigateur à ouvrir.</p>
-                        <p data-key="pc_t">Licence MIT, jumelage par code, échanges chiffrés, protection contre le DNS rebinding et le CSRF.</p>
-                        <p class="stack">Kotlin/JVM, JavaFX WebView, jpackage</p>
-                    </div>
-                </div>
-            </article>
-
-            <article id="fait" role="tabpanel" aria-labelledby="tab-fait" style="--bg:#3ECF86;--ink:#06210F;--pop:#3ECF86">
-                <div class="demo"><noscript><img src="Img/fait-accueil.webp" alt="Accueil de Fait ?" loading="lazy"></noscript></div>
-                <div class="info">
-                    <div>
-                        <h2 data-key="fait_h">Ne plus se demander «&nbsp;est-ce que j'ai fermé la porte&nbsp;?&nbsp;»</h2>
-                        <p class="links">
-                            <button type="button" class="btn" data-shots="fait" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
+                    <p class="kind" data-key="k_fait">Application Android</p>
+                    <h2>Fait&nbsp;?</h2>
+                    <p class="sum" data-key="fait_h">Ne plus se demander «&nbsp;est&#8209;ce que j'ai fermé la porte&nbsp;?&nbsp;»</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
                         <p data-key="fait_d">App Android&nbsp;: un appui note que c'est fait, avec une photo preuve gardée hors de la galerie. Les rappels ne sonnent que si ce n'est pas encore fait, même en silencieux. La check-list «&nbsp;Je sors&nbsp;» est lue à voix haute.</p>
                         <p data-key="fait_t">Née de demandes d'utilisateurs sur Reddit. Gratuite, sans pub, sans Internet, 2,3 Mo.</p>
                         <p class="stack">Kotlin, Jetpack Compose</p>
                     </div>
                 </div>
+                <div class="shot apps n3"><div class="tilt"><img class="phone" src="Img/fait-bienvenue.webp" alt="Fait ?" draggable="false" loading="lazy"><img class="phone" src="Img/fait-accueil.webp" alt="" draggable="false" loading="lazy"><img class="phone" src="Img/fait-je-sors.webp" alt="" draggable="false" loading="lazy"></div></div>
             </article>
-
-            <article id="sortilivres" role="tabpanel" aria-labelledby="tab-sortilivres" style="--bg:#2B1658;--ink:#F5EDFF;--pop:#FFCF70">
-                <div class="demo"><noscript><img src="Img/grimoires-partie.webp" alt="Une partie de Sortilivres" loading="lazy"></noscript></div>
+            <article class="slide" id="trieurpc" style="--tint:#EAF2FA;--stage:#BFD8F2">
                 <div class="info">
-                    <div>
-                        <h2 data-key="sorti_h">Une bibliothèque enchantée à remettre en ordre</h2>
-                        <p class="links">
-                            <a class="btn" href="https://play.google.com/store/apps/details?id=com.fioles.jeu" target="_blank" rel="noopener" data-key="play">Jouer sur Android</a>
-                            <button type="button" class="btn line" data-shots="sortilivres" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
-                        <p data-key="sorti_d">Jeu de réflexion Android&nbsp;: une seule école de magie par étagère, parmi 12. Chaque étagère complétée libère sa créature (phénix, ours de givre, aigle de foudre…). Niveaux infinis, tous vérifiés faisables par un solveur, et un défi du jour.</p>
-                        <p data-key="sorti_t">Sur Google Play, gratuit et sans compte, avec une petite bannière de pub. 3,1 Mo.</p>
-                        <p class="stack">Kotlin, Jetpack Compose, Canvas, OpenGL ES</p>
+                    <p class="kind" data-key="k_pc">Logiciel Windows</p>
+                    <h2>Trieur PC</h2>
+                    <p class="sum" data-key="pc_h">Chercher dans son PC depuis son téléphone</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                        <a class="btn line" href="https://github.com/w-koujdal/trieur-pc" target="_blank" rel="noopener" data-key="code">Voir le code</a>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
+                        <p data-key="pc_d">Le compagnon Windows de Trieur&nbsp;: le téléphone cherche dans les fichiers du PC, et inversement, sur le même Wi-Fi. Livré dans un simple .exe autonome, sans navigateur à ouvrir.</p>
+                        <p data-key="pc_t">Licence MIT, jumelage par code, échanges chiffrés, protection contre le DNS rebinding et le CSRF.</p>
+                        <p class="stack">Kotlin/JVM, JavaFX WebView, jpackage</p>
                     </div>
                 </div>
+                <div class="shot web solo"><div class="tilt"><div class="browser"><img class="page" src="Img/trieurpc-recherche.webp" alt="Trieur PC" draggable="false" loading="lazy"></div></div></div>
             </article>
-
-            <article id="sens" role="tabpanel" aria-labelledby="tab-sens" style="--bg:#62D0DE;--ink:#04222A;--pop:#62D0DE">
-                <div class="demo"><noscript><img src="Img/mesnotes-recherche.webp" alt="Recherche dans Sens" loading="lazy"></noscript></div>
+            <article class="slide" id="sens" style="--tint:#E7F4F5;--stage:#B3DBE0">
                 <div class="info">
-                    <div>
-                        <h2 data-key="sens_h">Retrouver une note par son sens, sans les bons mots</h2>
-                        <p class="links">
-                            <button type="button" class="btn" data-shots="sens" data-key="shots">Voir les captures</button>
-                        </p>
-                    </div>
-                    <div>
+                    <p class="kind" data-key="k_sens">Application Android</p>
+                    <h2>Sens</h2>
+                    <p class="sum" data-key="sens_h">Retrouver une note par son sens, sans les bons mots</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
                         <p data-key="sens_d">App de notes Android avec recherche sémantique 100&nbsp;% embarquée&nbsp;: chaque note devient un vecteur, calculé sur le téléphone par un modèle MiniLM, sans aucune API cloud. Dictée vocale, tags suggérés par IA, import en masse et corbeille.</p>
                         <p data-key="sens_t">Un pont FFI relie Flutter, Rust et ONNX Runtime.</p>
                         <p class="stack">Flutter, Rust, ONNX Runtime, SQLite</p>
                     </div>
                 </div>
+                <div class="shot apps n2"><div class="tilt"><img class="phone" src="Img/mesnotes-liste.webp" alt="Sens" draggable="false" loading="lazy"><img class="phone" src="Img/mesnotes-recherche.webp" alt="" draggable="false" loading="lazy"></div></div>
+            </article>
+            <article class="slide" id="sortilivres" style="--tint:#F0EBF9;--stage:#C6B3E8">
+                <div class="info">
+                    <p class="kind" data-key="k_sorti">Jeu Android</p>
+                    <h2 data-key="name_sorti">Sortilivres</h2>
+                    <p class="sum" data-key="sorti_h">Une bibliothèque enchantée à remettre en ordre</p>
+                    <p class="acts">
+                        <button type="button" class="btn try-btn" data-key="try">Essayer la mini-démo</button>
+                        <a class="btn line" href="https://play.google.com/store/apps/details?id=com.fioles.jeu" target="_blank" rel="noopener" data-key="play">Jouer sur Android</a>
+                    </p>
+                    <button type="button" class="more-btn" data-key="more">Détails et captures</button>
+                    <div class="more">
+                        <p data-key="sorti_d">Jeu de réflexion Android&nbsp;: une seule école de magie par étagère, parmi 12. Chaque étagère complétée libère sa créature (phénix, ours de givre, aigle de foudre…). Niveaux infinis, tous vérifiés faisables par un solveur, et un défi du jour.</p>
+                        <p data-key="sorti_t">Sur Google Play, gratuit et sans compte, avec une petite bannière de pub. 3,1 Mo.</p>
+                        <p class="stack">Kotlin, Jetpack Compose, Canvas, OpenGL ES</p>
+                    </div>
+                </div>
+                <div class="shot apps n2"><div class="tilt"><img class="phone" src="Img/grimoires-accueil.webp" alt="Sortilivres" draggable="false"><img class="phone" src="Img/grimoires-partie.webp" alt="" draggable="false"></div></div>
             </article>
         </div>
+        <div class="ctrl">
+            <button type="button" id="prev"><span aria-hidden="true">&#8592;</span> <b></b></button>
+            <div class="dots"></div>
+            <button type="button" id="next"><b></b> <span aria-hidden="true">&#8594;</span></button>
+        </div>
     </section>
-    </main>
 </div>
 
 <section class="offers" id="offres" aria-labelledby="offres-h">
-    <h2 id="offres-h" data-key="offers_h">Ce que ça coûte</h2>
+    <h2 id="offres-h" data-key="offers_h">Tarifs</h2>
     <div class="offer-list">
         <div class="offer">
             <h3 data-key="o1_n">Petit site</h3>
             <p class="price" data-key="o1_p">390&nbsp;€</p>
             <p data-key="o1_d">Une page adaptée au mobile, avec un formulaire ou un lien Instagram. Mise en ligne et une série de retouches comprises.</p>
-            <a href="mailto:walid.koujdal@gmail.com?subject=Petit%20site%20(390%20%E2%82%AC)" data-key="o1_a">Demander un petit site</a>
+            <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Petit%20site%20(390%20%E2%82%AC)" data-key="o1_a">Demander un petit site</a>
         </div>
         <div class="offer">
             <h3 data-key="o2_n">Site complet</h3>
             <p class="price" data-key="o2_p"><small>dès</small> 700&nbsp;€</p>
             <p data-key="o2_d">Plusieurs pages, un contenu plus travaillé et le référencement Google. Mise en ligne comprise.</p>
-            <a href="mailto:walid.koujdal@gmail.com?subject=Site%20complet" data-key="o2_a">Demander un site complet</a>
+            <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Site%20complet" data-key="o2_a">Demander un site complet</a>
         </div>
         <div class="offer">
             <h3 data-key="o3_n">Application sur mesure</h3>
             <p class="price" data-key="o3_p">Sur devis</p>
             <p data-key="o3_d">Application Android ou outil web avec comptes, paiement ou données. On en parle, je vous envoie un prix.</p>
-            <a href="mailto:walid.koujdal@gmail.com?subject=Application%20sur%20mesure" data-key="o3_a">Demander un devis</a>
+            <a class="btn line" href="mailto:walid.koujdal@gmail.com?subject=Application%20sur%20mesure" data-key="o3_a">Demander un devis</a>
         </div>
     </div>
     <p class="fine"><span data-key="offers_fine">Nom de domaine non compris.</span> <a href="https://www.malt.fr/profile/walidkoujdal" target="_blank" rel="noopener" data-key="offers_malt">Me réserver sur Malt</a></p>
@@ -291,6 +287,7 @@
         <h2 id="profil-h" data-key="bio_h">Simple, utile, bien pensé.</h2>
         <p data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
         <p data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
+        <p class="cta"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a></p>
     </div>
     <dl class="skills">
         <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
@@ -300,12 +297,14 @@
     </dl>
 </section>
 
+</main>
+
 <footer class="contact" id="contact">
     <h2 data-key="contact_h">Une idée, un projet&nbsp;?</h2>
     <p data-key="contact_d">Racontez-le-moi en deux lignes. Je réponds généralement sous 24 à 48&nbsp;h.</p>
-    <a class="mail" href="mailto:walid.koujdal@gmail.com">walid.koujdal<wbr>@gmail.com</a>
     <p class="cta">
-        <button type="button" class="btn" id="copy" data-key="copy">Copier l'adresse</button>
+        <a class="btn" href="mailto:walid.koujdal@gmail.com">walid.koujdal@gmail.com</a>
+        <button type="button" class="btn line" id="copy" data-key="copy">Copier l'adresse</button>
         <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a>
     </p>
     <p class="foot">
@@ -319,13 +318,29 @@
 
 <p id="live" class="sr" aria-live="polite"></p>
 
-<dialog id="gallery" aria-label="Captures">
-    <img id="g-img" alt="">
-    <div class="g-bar">
-        <span id="g-cap"></span>
-        <button type="button" id="g-prev" aria-label="Capture précédente">&#8592;</button>
-        <button type="button" id="g-next" aria-label="Capture suivante">&#8594;</button>
-        <button type="button" id="g-close" data-key="close">Fermer</button>
+<dialog id="demo" aria-labelledby="demo-t">
+    <div class="d-head">
+        <p><b id="demo-t"></b> <span data-key="demo_note">Version simplifiée : le vrai produit est plus complet.</span></p>
+        <button type="button" class="x" data-key="close">Fermer</button>
+    </div>
+    <div class="demo"></div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="det-t">
+    <div class="d-head">
+        <p><b id="det-t"></b> <span id="det-k"></span></p>
+        <button type="button" class="x" data-key="close">Fermer</button>
+    </div>
+    <div class="det">
+        <figure>
+            <img id="g-img" alt="">
+            <figcaption>
+                <button type="button" id="g-prev" aria-label="Capture précédente">&#8592;</button>
+                <span id="g-cap" aria-live="polite"></span>
+                <button type="button" id="g-next" aria-label="Capture suivante">&#8594;</button>
+            </figcaption>
+        </figure>
+        <div class="det-text"></div>
     </div>
 </dialog>
 

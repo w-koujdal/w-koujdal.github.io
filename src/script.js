@@ -1,17 +1,18 @@
-/* Walid Koujdal — portfolio : langue, onglets des projets, captures, contact.
+/* Walid Koujdal — portfolio : carrousel des projets, langue, mini-démos, détails, contact.
    Le français est dans index.html (attributs data-key) ; seul l'anglais est déclaré ici.
-   Ajouter un projet : un onglet + un <article> dans index.html, ses captures dans SHOTS,
+   Ajouter un projet : un <article class="slide"> dans index.html, ses captures dans SHOTS,
    ses textes anglais dans EN, sa démo dans demos.js. */
 (function () {
 'use strict';
 
 var EN = {
-    skip: 'Skip to projects', nav_offers: 'Prices', nav_profile: 'Profile', nav_contact: 'Contact',
-    h1: 'I build websites and apps. Try&nbsp;them.',
-    lead: 'Web and mobile developer. Websites for shops and craftspeople, SaaS, Android apps: I handle everything, from design to launch.',
-    cta_contact: 'Talk about your project', cta_cv: 'My resume',
-    st_prestly: 'Live SaaS', st_berber: 'Client website', name_sorti: 'Spellshelf',
-    shots: 'View screenshots', visit: 'Visit the site', code: 'View the code', play: 'Play on Android', close: 'Close',
+    skip: 'Skip to projects', nav_projects: 'Projects', nav_offers: 'Prices', nav_profile: 'About', nav_contact: 'Contact me',
+    h1: 'I build your website or your&nbsp;app.',
+    lead: 'Web and mobile developer, I handle everything, from design to launch.',
+    cta_contact: 'Talk about your project', cta_cv: 'My resume', cta_offers: 'See prices',
+    name_sorti: 'Spellshelf',
+    k_berber: 'Website for a caterer', k_prestly: 'Online software for craftspeople', k_trieur: 'Android app', k_fait: 'Android app', k_pc: 'Windows software', k_sens: 'Android app', k_sorti: 'Android game',
+    try: 'Try the mini demo', more: 'Details and screenshots', demo_note: 'Simplified version: the real product does more.', visit: 'Visit the site', code: 'View the code', play: 'Play on Android', close: 'Close',
     prestly_h: 'A craftsman\'s quote, written in seconds',
     prestly_d: 'Management SaaS for independent building trade craftsmen: AI-generated quotes with pricing rules for 8 trades, e-signature, payment tracking, automated client reviews and a mobile app. 10 sign-ups in December 2026.',
     prestly_t: 'Under the hood: isolated multi-tenant architecture (Postgres RLS), strict CSP, AES-256-GCM encrypted backups.',
@@ -33,7 +34,7 @@ var EN = {
     sens_h: 'Find a note by its meaning, without the right words',
     sens_d: 'Android notes app with 100% on-device semantic search: each note becomes a vector, computed on the phone by a MiniLM model, with no cloud API. Voice dictation, AI-suggested tags, bulk import and trash.',
     sens_t: 'An FFI bridge connects Flutter, Rust and ONNX Runtime.',
-    offers_h: 'What it costs',
+    offers_h: 'Prices',
     o1_n: 'Small website', o1_p: '€390', o1_d: 'One mobile-friendly page, with a form or an Instagram link. Launch and one round of changes included.', o1_a: 'Ask for a small website',
     o2_n: 'Full website', o2_p: '<small>from</small> €700', o2_d: 'Several pages, more elaborate content and Google SEO. Launch included.', o2_a: 'Ask for a full website',
     o3_n: 'Custom app', o3_p: 'On request', o3_d: 'Android app or web tool with accounts, payments or data. We talk it through, then I send you a price.', o3_a: 'Ask for a quote',
@@ -46,15 +47,15 @@ var EN = {
     copy: 'Copy the address', review: 'Leave a Google review'
 };
 
-// [fichier dans Img/, légende fr, légende en, 1 si capture de téléphone]
+// [fichier dans Img/, légende fr, légende en]
 var SHOTS = {
-    prestly: [['prestly', 'Page d\'accueil', 'Landing page'], ['prestly-dashboard', 'Tableau de bord', 'Dashboard'], ['prestly-devis-ia', 'Devis généré par IA', 'AI-generated quote'], ['prestly-devis-detail', 'Détail d\'un devis', 'Quote detail'], ['prestly-factures', 'Factures', 'Invoices']],
-    berbercandy: [['berbercandy', 'Page d\'accueil', 'Home page'], ['berbercandy-formulaire', 'Le message s\'écrit en direct', 'The message writes itself'], ['berbercandy-mobile-1', 'Accueil mobile', 'Mobile home', 1], ['berbercandy-mobile-2', 'Plats et quantités', 'Dishes and quantities', 1], ['berbercandy-mobile-3', 'Message prêt à envoyer', 'Message ready to send', 1], ['berbercandy-mobile-4', 'Les plateaux', 'The platters', 1]],
-    trieur: [['trieur-tri', 'Tri automatique', 'Sorted automatically', 1], ['trieur-recherche', 'Recherche dans les images', 'Search inside images', 1], ['trieur-detail', 'Mots surlignés, contacts cliquables', 'Words highlighted, contacts tappable', 1], ['trieur-nettoyage', 'Nettoyage en un appui', 'One-tap cleanup', 1]],
+    prestly: [['prestly', 'Page d\'accueil', 'Landing page'], ['prestly-mobile', 'Accueil mobile', 'Mobile home'], ['prestly-dashboard', 'Tableau de bord', 'Dashboard'], ['prestly-devis-ia', 'Devis généré par IA', 'AI-generated quote'], ['prestly-devis-detail', 'Détail d\'un devis', 'Quote detail'], ['prestly-factures', 'Factures', 'Invoices']],
+    berbercandy: [['berbercandy', 'Page d\'accueil', 'Home page'], ['berbercandy-formulaire', 'Le message s\'écrit tout seul', 'The message writes itself'], ['berbercandy-mobile-1', 'Accueil mobile', 'Mobile home'], ['berbercandy-mobile-2', 'Choix des plats', 'Choosing dishes'], ['berbercandy-mobile-3', 'Message prêt à envoyer', 'Message ready to send']],
+    trieur: [['trieur-tri', 'Tri automatique', 'Sorted automatically'], ['trieur-recherche', 'Recherche dans les images', 'Search inside images'], ['trieur-detail', 'Mots surlignés, contacts cliquables', 'Words highlighted, contacts tappable'], ['trieur-nettoyage', 'Nettoyage en un appui', 'One-tap cleanup']],
     trieurpc: [['trieurpc-recherche', 'Recherche dans les fichiers du PC', 'Searching the PC\'s files']],
-    fait: [['fait-bienvenue', 'Choisir ses tâches', 'Pick your tasks', 1], ['fait-accueil', 'Un appui, c\'est noté', 'One tap, it\'s logged', 1], ['fait-je-sors', 'Check-list « Je sors »', '“Heading out” checklist', 1]],
-    sortilivres: [['grimoires-accueil', 'Accueil, bestiaire et niveaux', 'Home, bestiary and levels', 1], ['grimoires-partie', 'Le phénix se libère', 'The phoenix breaks free', 1]],
-    sens: [['mesnotes-liste', 'Mes notes', 'Notes list', 1], ['mesnotes-recherche', 'Recherche sémantique', 'Semantic search', 1], ['mesnotes-corbeille', 'Corbeille', 'Trash', 1]]
+    fait: [['fait-bienvenue', 'Choisir ses tâches', 'Pick your tasks'], ['fait-accueil', 'Un appui, c\'est noté', 'One tap, it\'s logged'], ['fait-je-sors', 'Check-list « Je sors »', '“Heading out” checklist']],
+    sortilivres: [['grimoires-accueil', 'Accueil, bestiaire et niveaux', 'Home, bestiary and levels'], ['grimoires-partie', 'Le phénix se libère', 'The phoenix breaks free']],
+    sens: [['mesnotes-liste', 'Mes notes', 'Notes list'], ['mesnotes-recherche', 'Recherche sémantique', 'Semantic search'], ['mesnotes-corbeille', 'Corbeille', 'Trash']]
 };
 
 function $(s, c) { return (c || document).querySelector(s); }
@@ -64,89 +65,125 @@ var root = document.documentElement, live = $('#live'), lang = 'fr';
 function t(fr, en) { return lang === 'en' ? en : fr; }
 function say(s) { live.textContent = s; }
 
-/* ── Projets ────────────────────────────────────────────── */
-var bench = $('.bench'), tabs = $$('[role="tab"]'), strip = $('.tabs'), current = null, cleanup = null;
-function idOf(tab) { return tab.getAttribute('aria-controls'); }
-// Le vrai produit d'abord : captures larges en fondu, captures de téléphone côte à côte.
-// La mini-démo s'ouvre par-dessus, à la demande.
-var playing = false, fade = 0;
-function mount() {
-    if (cleanup) cleanup();
-    cleanup = null; clearInterval(fade);
-    var stage = $('#' + current + ' .demo'), shots = SHOTS[current], name = $('#tab-' + current + ' b').textContent;
-    function img(s, cls) { return '<img class="' + cls + '" src="Img/' + s[0] + '.webp" alt="' + name + t(' : ', ': ') + t(s[1], s[2]).replace(/"/g, '&quot;') + '">'; }
-    var wide = shots.filter(function (s) { return !s[3]; }), tall = shots.filter(function (s) { return s[3]; });
-    stage.innerHTML = '<div class="real"><div class="pics">' + wide.map(function (s) { return img(s, 'wide'); }).join('')
-        + (tall.length ? '<div class="phones' + (wide.length ? ' beside' : '') + '">' + tall.slice(wide.length ? 1 : 0, wide.length ? 2 : 4).map(function (s) { return img(s, 'tall'); }).join('') + '</div>' : '')
-        + '</div><div class="tag"><p></p><button type="button" class="try-btn">' + t('Essayer la mini-démo', 'Try the mini demo') + '</button></div></div>'
-        + '<div class="try" hidden><div class="strip"><p>' + t('Mini-démo simplifiée, le vrai produit est derrière', 'Simplified mini demo, the real product is behind') + '</p><button type="button" class="back">' + t('Fermer', 'Close') + '</button></div><div class="win"></div></div>';
-    var slides = $$('.wide', stage), cap = $('.tag p', stage), i = 0, turns = 0;
-    function show() {
-        slides.forEach(function (el, k) { el.classList.toggle('on', k === i); el.setAttribute('aria-hidden', k !== i); });
-        cap.innerHTML = '<b>' + name + t(' en vrai', ', for real') + '</b>' + (wide.length ? ' ' + t(wide[i][1], wide[i][2]) : '');
-    }
-    show();
-    // Un seul tour de fondu, puis retour à la première image : rien ne bouge sans fin
-    if (slides.length > 1 && !CALM) fade = setInterval(function () {
-        i = (i + 1) % slides.length; show();
-        if (++turns >= slides.length) clearInterval(fade);
-    }, 2800);
-    function open(focus) {
-        playing = true; stage.classList.add('play'); $('.try', stage).hidden = false; $('.tag', stage).inert = true;
-        cleanup = window.DEMOS[current]($('.win', stage), t, say) || null;
-        if (focus) $('.back', stage).focus({ preventScroll: true });
-    }
-    $('.try-btn', stage).onclick = function () { open(true); };
-    $('.back', stage).onclick = function () {
-        if (cleanup) cleanup();
-        cleanup = null; playing = false; stage.classList.remove('play'); $('.try', stage).hidden = true; $('.win', stage).innerHTML = '';
-        $('.tag', stage).inert = false; $('.try-btn', stage).focus({ preventScroll: true });
-    };
-    if (playing) open(false);
-}
-function select(tab, animate) {
-    var id = idOf(tab), panel = $('#' + id);
-    if (id === current) return;
-    if (current) { if (cleanup) cleanup(); cleanup = null; $('#' + current).classList.remove('on'); $('#' + current + ' .demo').innerHTML = ''; }
-    current = id; playing = false; $('#' + id + ' .demo').classList.remove('play');
-    tabs.forEach(function (b) { var on = b === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-    var old = getComputedStyle(bench).backgroundColor;
-    ['--bg', '--ink', '--pop'].forEach(function (v) { root.style.setProperty(v, panel.style.getPropertyValue(v)); });
-    $('meta[name="theme-color"]').content = panel.style.getPropertyValue('--bg');
-    panel.classList.add('on');
-    mount();
-    // Après l'élargissement du nom : c'est là que sa position est définitive
-    setTimeout(function () { strip.scrollTo({ left: tab.offsetLeft - 20, behavior: CALM ? 'auto' : 'smooth' }); }, animate && !CALM ? 480 : 0);
-    if (!animate || CALM) return;
-    // La nouvelle couleur part de l'onglet et inonde l'établi
-    var b = bench.getBoundingClientRect(), r = tab.getBoundingClientRect(), f = document.createElement('div');
-    var x = r.left - b.left + 30, y = r.top - b.top + r.height / 2;
-    $$('.flood', bench).forEach(function (e) { e.remove(); });
-    f.className = 'flood'; f.style.background = panel.style.getPropertyValue('--bg');
-    bench.style.background = old; bench.appendChild(f);
-    f.animate([{ clipPath: 'circle(0 at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + Math.hypot(b.width, b.height) + 'px at ' + x + 'px ' + y + 'px)' }], { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)' })
-        .onfinish = function () { if (f.isConnected) { bench.style.background = ''; f.remove(); } };
-    panel.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
-}
-function pick(tab) {
-    select(tab, true);
-    history.replaceState(null, '', '#' + idOf(tab));
-    // Mobile : si la barre d'onglets est collée en haut, on revient au début de la démo
-    var p = $('.panels');
-    if (p.getBoundingClientRect().top < 0) p.scrollIntoView();
-}
-tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { pick(tab); });
-    tab.addEventListener('keydown', function (e) {
-        var n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (n === undefined) return;
-        e.preventDefault();
-        var to = tabs[(n + tabs.length) % tabs.length];
-        to.focus({ preventScroll: true }); pick(to);
-    });
+/* ── Carrousel : il tourne en boucle ────────────────────── */
+var reel = $('.reel'), track = $('.track'), slides = $$('.slide'), N = slides.length, dotBox = $('.dots'), now = 0;
+function mod(i) { return ((i % N) + N) % N; }
+function nameOf(i) { return $('h2', slides[mod(i)]).textContent; }
+slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.onclick = function () { go(i); }; dotBox.appendChild(b);
+    s.setAttribute('role', 'group');
 });
-function fromHash() { return tabs.filter(function (b) { return '#' + idOf(b) === location.hash; })[0]; }
-window.addEventListener('hashchange', function () { var b = fromHash(); if (b) select(b, true); });
+var dots = $$('button', dotBox);
+// pos peut être fractionnaire pendant le glissement
+function place(pos) {
+    slides.forEach(function (s, i) {
+        var d = mod(i - pos); if (d > N / 2) d -= N;
+        s.style.setProperty('--d', d); s.style.setProperty('--a', Math.abs(d));
+        s.style.zIndex = 10 - Math.round(Math.abs(d));
+        s.classList.toggle('far', Math.abs(d) > 1.6);
+    });
+}
+function label() {
+    slides.forEach(function (s, i) { s.setAttribute('aria-label', nameOf(i) + ', ' + (i + 1) + t(' sur ', ' of ') + N); });
+    dots.forEach(function (b, i) { b.setAttribute('aria-label', nameOf(i)); b.setAttribute('aria-current', i === now); });
+    $('#prev b').textContent = nameOf(now - 1); $('#next b').textContent = nameOf(now + 1);
+}
+function go(i, quiet) {
+    now = mod(i); place(now);
+    slides.forEach(function (s, k) { s.inert = k !== now; });
+    var tint = slides[now].style.getPropertyValue('--tint');
+    root.style.setProperty('--tint', tint); $('meta[name="theme-color"]').content = tint;
+    // Les deux voisins sont visibles : leurs images ne doivent pas attendre
+    [now - 1, now, now + 1, now + 2].forEach(function (k) { $$('img', slides[mod(k)]).forEach(function (im) { im.loading = 'eager'; }); });
+    label();
+    if (!quiet) say(nameOf(now) + ', ' + (now + 1) + t(' sur ', ' of ') + N);
+}
+$('#prev').onclick = function () { go(now - 1); };
+$('#next').onclick = function () { go(now + 1); };
+reel.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    var inSlide = slides[now].contains(document.activeElement);
+    go(now + d);
+    if (inSlide) $('.try-btn', slides[now]).focus({ preventScroll: true });
+});
+
+// Glisser au doigt ou à la souris ; un simple clic sur un voisin l'amène au centre
+var grab = null, moved = false;
+track.addEventListener('pointerdown', function (e) {
+    if (e.button || !e.isPrimary) return;
+    grab = { x: e.clientX, t: e.timeStamp }; moved = false;
+});
+window.addEventListener('pointermove', function (e) {
+    if (!grab || !e.isPrimary) return;
+    var dx = e.clientX - grab.x;
+    if (!moved && Math.abs(dx) < 8) return;
+    if (!moved) { moved = true; track.classList.add('drag'); track.setPointerCapture(e.pointerId); }
+    grab.d = Math.max(-1.2, Math.min(1.2, -dx / (slides[now].offsetWidth * .87)));
+    place(now + grab.d);
+});
+function drop(e) {
+    if (!grab || !e.isPrimary) return;
+    var g = grab; grab = null; track.classList.remove('drag');
+    if (!moved) return;
+    var quick = Math.abs(g.d) > .04 && e.timeStamp - g.t < 350;
+    go(e.type === 'pointerup' && (quick || Math.abs(g.d) > .22) ? now + Math.sign(g.d) : now);
+}
+window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
+track.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+    if (slides[now].contains(e.target)) return;
+    go(now + (e.clientX > window.innerWidth / 2 ? 1 : -1));
+}, true);
+// Pavé tactile : un geste horizontal = un projet
+var wheel = 0;
+track.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (e.timeStamp - wheel > 650 && Math.abs(e.deltaX) > 12) { wheel = e.timeStamp; go(now + Math.sign(e.deltaX)); }
+}, { passive: false });
+
+// Les écrans s'inclinent légèrement vers la souris
+if (!CALM && window.matchMedia('(hover: hover)').matches) slides.forEach(function (s) {
+    var shot = $('.shot', s), tilt = $('.tilt', s);
+    function lean(x, y) { tilt.style.setProperty('--mx', x); tilt.style.setProperty('--my', y); }
+    shot.addEventListener('pointermove', function (e) { var r = shot.getBoundingClientRect(); lean((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+    shot.addEventListener('pointerleave', function () { lean(0, 0); });
+});
+
+/* ── Fenêtres ───────────────────────────────────────────── */
+var demo = $('#demo'), detail = $('#detail'), cleanup = null, gi = 0, gl = [];
+[demo, detail].forEach(function (d) {
+    $('.x', d).onclick = function () { d.close(); };
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+});
+demo.addEventListener('close', function () { if (cleanup) cleanup(); cleanup = null; $('.demo', demo).innerHTML = ''; });
+function shot(d) {
+    gi = (gi + d + gl.length) % gl.length;
+    var s = gl[gi], cap = t(s[1], s[2]);
+    $('#g-img').src = 'Img/' + s[0] + '.webp'; $('#g-img').alt = cap;
+    $('#g-cap').textContent = cap + (gl.length > 1 ? ', ' + (gi + 1) + t(' sur ', ' of ') + gl.length : '');
+    $('#g-prev').hidden = $('#g-next').hidden = gl.length < 2;
+}
+$('#g-prev').onclick = function () { shot(-1); };
+$('#g-next').onclick = function () { shot(1); };
+detail.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') shot(-1); if (e.key === 'ArrowRight') shot(1); });
+slides.forEach(function (s, i) {
+    $('.try-btn', s).onclick = function () {
+        $('#demo-t').textContent = t('Mini-démo de ', 'Mini demo of ') + nameOf(i) + '.';
+        demo.showModal();   // avant la démo : elle mesure sa place
+        cleanup = window.DEMOS[s.id]($('.demo', demo), t, say) || null;
+        demo.scrollTop = 0;
+    };
+    $('.more-btn', s).onclick = function () {
+        $('#det-t').textContent = nameOf(i); $('#det-k').textContent = $('.kind', s).textContent;
+        $('.det-text').innerHTML = $('.more', s).innerHTML;
+        detail.style.setProperty('--stage', s.style.getPropertyValue('--stage'));
+        gl = SHOTS[s.id]; gi = 0; shot(0); detail.showModal(); detail.scrollTop = 0;
+    };
+});
 
 /* ── Langue ─────────────────────────────────────────────── */
 var FR = {}, langBtn = $('#lang');
@@ -157,44 +194,31 @@ function setLang(l) {
     $$('[data-key]').forEach(function (el) { el.innerHTML = dict[el.dataset.key]; });
     langBtn.textContent = t('EN', 'FR'); langBtn.lang = t('en', 'fr');
     langBtn.setAttribute('aria-label', t('Switch to English', 'Passer en français'));
-    strip.setAttribute('aria-label', t('Projets', 'Projects'));
+    reel.setAttribute('aria-label', t('Projets', 'Projects'));
+    reel.setAttribute('aria-roledescription', t('carrousel', 'carousel'));
     $('#g-prev').setAttribute('aria-label', t('Capture précédente', 'Previous screenshot'));
     $('#g-next').setAttribute('aria-label', t('Capture suivante', 'Next screenshot'));
+    label();
     try { localStorage.lang = l; } catch (e) { /* navigation privée : on n'enregistre pas */ }
 }
-langBtn.addEventListener('click', function () { setLang(t('en', 'fr')); mount(); });
-
-/* ── Captures ───────────────────────────────────────────── */
-var dlg = $('#gallery'), gi = 0, gl = [];
-function show(d) {
-    gi = (gi + d + gl.length) % gl.length;
-    var s = gl[gi], cap = t(s[1], s[2]);
-    $('#g-img').src = 'Img/' + s[0] + '.webp'; $('#g-img').alt = cap;
-    $('#g-cap').textContent = cap + (gl.length > 1 ? ', ' + (gi + 1) + t(' sur ', ' of ') + gl.length : '');
-    $('#g-prev').hidden = $('#g-next').hidden = gl.length < 2;
-}
-$$('[data-shots]').forEach(function (b) {
-    b.addEventListener('click', function () { gl = SHOTS[b.dataset.shots]; gi = 0; show(0); dlg.showModal(); });
-});
-$('#g-prev').addEventListener('click', function () { show(-1); });
-$('#g-next').addEventListener('click', function () { show(1); });
-$('#g-close').addEventListener('click', function () { dlg.close(); });
-dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(-1); if (e.key === 'ArrowRight') show(1); });
-var sx = 0;
-dlg.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
-dlg.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) show(d < 0 ? 1 : -1); }, { passive: true });
+langBtn.onclick = function () { setLang(t('en', 'fr')); };
 
 /* ── Contact ────────────────────────────────────────────── */
 var copy = $('#copy');
-copy.addEventListener('click', function () {
+copy.onclick = function () {
     navigator.clipboard.writeText('walid.koujdal@gmail.com').then(function () {
         copy.textContent = t('Adresse copiée', 'Address copied'); say(copy.textContent);
         setTimeout(function () { copy.innerHTML = (lang === 'en' ? EN : FR).copy; }, 2000);
-    }, function () { copy.textContent = 'walid.koujdal@gmail.com'; });
-});
+    }, function () { copy.textContent = t('Copie refusée', 'Copy blocked'); });
+};
 
+/* ── Départ ─────────────────────────────────────────────── */
+// Liens directs : …/#sens ouvre le carrousel sur Sens
+function fromHash() { return slides.findIndex(function (s) { return '#' + s.id === location.hash; }); }
+window.addEventListener('hashchange', function () { var i = fromHash(); if (i >= 0) go(i); });
 var saved; try { saved = localStorage.lang; } catch (e) { /* idem */ }
 if (saved === 'en') setLang('en');
-select(fromHash() || tabs[0], false);
+if (!CALM) track.classList.add('pre');
+go(Math.max(0, fromHash()), true);
+requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove('pre'); }); });
 })();

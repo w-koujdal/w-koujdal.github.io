@@ -1,4 +1,4 @@
-// node test.js : vérifie ce qui casserait en silence (traductions, images, onglets, jeu)
+// node test.js : vérifie ce qui casserait en silence (traductions, images, projets, jeu)
 const assert = require('assert');
 const fs = require('fs');
 const vm = require('vm');
@@ -16,12 +16,12 @@ const SHOTS = vm.runInNewContext('(' + js.match(/var SHOTS = (\{[\s\S]*?\n\});/)
 const shots = Object.values(SHOTS).flat().map(s => 'Img/' + s[0] + '.webp');
 for (const f of shots.concat(all(/(?:src|href)="(Img\/[^"]+)"/g, html))) assert(fs.existsSync('src/' + f), 'fichier absent : ' + f);
 
-// Chaque onglet a son panneau, sa démo et ses captures ; le jeu est toujours faisable
+// Chaque projet a sa démo et ses captures ; le jeu est toujours faisable
 const window = { matchMedia: () => ({ matches: true }) };
 vm.runInNewContext(fs.readFileSync('src/demos.js', 'utf8'), { window });
-for (const id of all(/aria-controls="([^"]+)"/g, html)) {
-    assert(html.includes('<article id="' + id + '"') && window.DEMOS[id] && SHOTS[id], 'projet incomplet : ' + id);
-}
+const ids = all(/<article class="slide" id="([^"]+)"/g, html);
+assert.strictEqual(ids.length, 7);
+for (const id of ids) assert(window.DEMOS[id] && SHOTS[id], 'projet incomplet : ' + id);
 const g = window.SORTI;
 for (let i = 0; i < 200; i++) {
     const s = g.deal();
