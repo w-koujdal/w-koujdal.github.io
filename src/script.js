@@ -72,14 +72,15 @@ var EN = {
 
 // Libellés utilisés par les chapitres projets
 var UI = {
-    fr: { visit: 'Voir le site', code: 'Voir le code', gallery: 'Galerie', demo: 'Voir la démo', pro: 'Pro', personal: 'Personnel', open: 'Ouvrir la galerie de', copied: 'Copié !', copiedSr: 'Adresse email copiée' },
-    en: { visit: 'Visit site', code: 'View code', gallery: 'Gallery', demo: 'Watch demo', pro: 'Professional', personal: 'Personal', open: 'Open gallery for', copied: 'Copied!', copiedSr: 'Email address copied' }
+    fr: { visit: 'Voir le site', code: 'Voir le code', store: 'Google Play', gallery: 'Galerie', demo: 'Voir la démo', pro: 'Pro', personal: 'Personnel', open: 'Ouvrir la galerie de', copied: 'Copié !', copiedSr: 'Adresse email copiée' },
+    en: { visit: 'Visit site', code: 'View code', store: 'Google Play', gallery: 'Gallery', demo: 'Watch demo', pro: 'Professional', personal: 'Personal', open: 'Open gallery for', copied: 'Copied!', copiedSr: 'Email address copied' }
 };
 
 /* Projets — un chapitre épinglé est généré pour chaque entrée.
    Pour en ajouter un : copier un bloc, déposer les captures dans src/Img/ et lister-les dans `shots`.
    - category : 'pro' | 'personal'
    - url      : lien du site ('#' = pas de lien public)
+   - labelEn  : (optionnel) nom du projet en anglais, s'il change
    - theme    : couleurs du chapitre (fond, texte, accent)
    - shots    : captures dans l'ordre du récit. Paysage → cadre navigateur, portrait → cadre téléphone (automatique).
    - video    : (optionnel) chemin d'une vidéo de démo, ex. 'Img/demo.mp4' */
@@ -192,20 +193,22 @@ var projects = [
     },
     {
         id: 'grimoires',
-        label: 'Grimoires',
+        label: 'Sortilivres',
+        labelEn: 'Spellshelf',
         category: 'personal',
-        url: '#',
+        url: 'https://play.google.com/store/apps/details?id=com.fioles.jeu',
+        linkLabel: 'store',
         theme: { bg: '#1E1233', fg: '#F1E8FF', accent: '#C79BFF' },
-        tags: ['Kotlin', 'Jetpack Compose', 'Canvas'],
+        tags: ['Kotlin', 'Jetpack Compose', 'Canvas', 'OpenGL ES'],
         sub: { fr: 'Jeu de réflexion dans une bibliothèque enchantée', en: 'Puzzle game in an enchanted library' },
-        result: { fr: '12 écoles de magie à ranger · APK de 1,5 Mo, sans aucune permission', en: '12 schools of magic to sort · 1.5 MB APK, no permissions at all' },
+        result: { fr: '12 écoles de magie à ranger · sur Google Play, 3,1 Mo', en: '12 schools of magic to sort · on Google Play, 3.1 MB' },
         desc: {
-            fr: 'Jeu de réflexion Android : on range les grimoires d\'une bibliothèque enchantée jusqu\'à n\'avoir qu\'une école de magie par étagère, parmi 12 écoles. Chaque étagère complétée libère la créature de son école (phénix, ours de givre, aigle de foudre…) avec une animation et un son. Un chrono démarre à la première lévitation et le meilleur temps est enregistré. Gratuit, sans pub, sans compte, sans aucune permission, APK de 1,5 Mo.',
-            en: 'Android puzzle game: sort the spellbooks of an enchanted library until each shelf holds a single school of magic, out of 12 schools. Every completed shelf frees its school\'s creature (phoenix, frost bear, thunder eagle…) with an animation and a sound. A timer starts at the first levitation and the best time is saved. Free, no ads, no account, no permissions at all, 1.5 MB APK.'
+            fr: 'Jeu de réflexion Android : on range les grimoires d\'une bibliothèque enchantée jusqu\'à n\'avoir qu\'une école de magie par étagère, parmi 12 écoles. Chaque étagère complétée libère la créature de son école (phénix, ours de givre, aigle de foudre…) avec une animation et un son. Un chrono démarre à la première lévitation et le meilleur temps est enregistré. Gratuit, sans compte, avec une petite bannière de pub.',
+            en: 'Android puzzle game: sort the spellbooks of an enchanted library until each shelf holds a single school of magic, out of 12 schools. Every completed shelf frees its school\'s creature (phoenix, frost bear, thunder eagle…) with an animation and a sound. A timer starts at the first levitation and the best time is saved. Free, no account, with a small ad banner.'
         },
         shots: [
             { src: 'Img/grimoires-accueil.webp', fr: 'Accueil, bestiaire et niveaux',   en: 'Home, bestiary and levels' },
-            { src: 'Img/grimoires-partie.webp',  fr: 'Défi du jour, grimoire en lévitation', en: 'Daily challenge, levitating spellbook' }
+            { src: 'Img/grimoires-partie.webp',  fr: 'Le phénix se libère', en: 'The phoenix breaks free' }
         ]
     },
     {
@@ -233,6 +236,7 @@ var projects = [
 /* ── 2. UTILITAIRES ─────────────────────────────────────────── */
 function $(sel, ctx) { return (ctx || document).querySelector(sel); }
 function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+function labelOf(p) { return currentLang === 'en' && p.labelEn || p.label; }
 function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 function map(p, a, b) { return clamp((p - a) / (b - a)); }
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -340,11 +344,11 @@ function buildProjects() {
         return '<section class="scene over proj" id="proj-' + p.id + '" data-scene="project" data-pid="' + p.id + '"'
             + ' style="--len:' + len + ';--p-bg:' + p.theme.bg + ';--p-fg:' + p.theme.fg + ';--p-accent:' + p.theme.accent + '">'
             + '<div class="stage"><div class="stage-inner">'
-            + '<div class="proj-water" aria-hidden="true">' + p.label + ' — ' + p.label + '</div>'
+            + '<div class="proj-water" aria-hidden="true"><span data-label></span> — <span data-label></span></div>'
             + '<div class="proj-layout">'
             +   '<div class="proj-info">'
             +     '<div class="proj-idx pi-item">' + pad(i + 1) + ' / ' + pad(projects.length) + ' <span class="proj-cat" data-ui="' + p.category + '"></span></div>'
-            +     '<h3 class="proj-name pi-item">' + p.label + '</h3>'
+            +     '<h3 class="proj-name pi-item" data-label></h3>'
             +     '<p class="proj-sub pi-item" data-pf="sub"></p>'
             +     (p.result ? '<p class="proj-result pi-item" data-pf="result"></p>' : '')
             +     '<p class="proj-desc pi-item" data-pf="desc"></p>'
@@ -355,7 +359,7 @@ function buildProjects() {
             +     '</div>'
             +   '</div>'
             +   '<div class="proj-right">'
-            +     '<div class="proj-mini"><span>' + p.label + '</span>' + miniLink + '</div>'
+            +     '<div class="proj-mini"><span data-label></span>' + miniLink + '</div>'
             +     '<div class="proj-device-area"><div class="proj-device">'
             +       '<button type="button" class="proj-frame" data-pid="' + p.id + '">'
             +         '<span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><em>' + hostName + '</em></span>'
@@ -416,7 +420,8 @@ function fillProjectText() {
     $$('[data-ui]').forEach(function (el) { el.textContent = ui[el.getAttribute('data-ui')]; });
     projStates.forEach(function (ps) {
         $$('[data-pf]', ps.el).forEach(function (el) { el.textContent = ps.p[el.getAttribute('data-pf')][currentLang]; });
-        ps.frame.setAttribute('aria-label', ui.open + ' ' + ps.p.label);
+        $$('[data-label]', ps.el).forEach(function (el) { el.textContent = labelOf(ps.p); });
+        ps.frame.setAttribute('aria-label', ui.open + ' ' + labelOf(ps.p));
         if (ps.cur >= 0) ps.cap.textContent = ps.p.shots[ps.cur][currentLang];
     });
 }
@@ -829,7 +834,7 @@ document.addEventListener('click', function (e) {
     var opener = e.target.closest('.proj-gallery-btn, .proj-frame');
     if (opener) {
         var ps = projStates.filter(function (x) { return x.p.id === opener.dataset.pid; })[0];
-        if (ps) openGallery(ps.p.shots.map(function (s) { return s.src; }), opener.classList.contains('proj-frame') ? Math.max(0, ps.cur) : 0, ps.p.label);
+        if (ps) openGallery(ps.p.shots.map(function (s) { return s.src; }), opener.classList.contains('proj-frame') ? Math.max(0, ps.cur) : 0, labelOf(ps.p));
         return;
     }
 
