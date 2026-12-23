@@ -216,7 +216,7 @@ inspect.onclick = function () { inspect.setAttribute('aria-pressed', $('.profile
 /* ── Contact ────────────────────────────────────────────── */
 var copy = $('#copy');
 copy.onclick = function () {
-    navigator.clipboard.writeText('walidkoujdal@gmail.com').then(function () {
+    navigator.clipboard.writeText('walidkoujdal2003@gmail.com').then(function () {
         copy.textContent = t('Adresse copiée', 'Address copied'); say(copy.textContent);
         setTimeout(function () { copy.innerHTML = (lang === 'en' ? EN : FR).copy; }, 2000);
     }, function () { copy.textContent = t('Copie refusée', 'Copy blocked'); });
