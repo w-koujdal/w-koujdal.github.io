@@ -2,7 +2,7 @@
    Fond clair et sobre ; chaque projet teinte doucement le haut de page (--tint) et son cadre (--stage). */
 
 :root {
-    --ink: #15161A; --soft: #565A64; --line: #E3E4E8; --mist: #F6F6F8; --tint: #F4ECE1;
+    --ink: #121214; --soft: #565A64; --line: #E3E4E8; --mist: #F6F6F8; --tint: #F4ECE1;
     --pad: clamp(1.1rem, 4vw, 4rem); --max: 1180px;
     --r: 10px; --ease: cubic-bezier(.2, .9, .25, 1);
 }
@@ -36,8 +36,21 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.022em; font-weight: 720; text-w
     position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.6rem; padding: .55rem var(--pad);
     background: color-mix(in srgb, var(--tint) 88%, transparent); backdrop-filter: blur(14px); transition: background .7s;
 }
-.brand { display: flex; align-items: center; gap: .65rem; margin-right: auto; font-weight: 720; text-decoration: none; white-space: nowrap; }
-.brand img { border-radius: 8px; }
+.brand { display: flex; align-items: center; min-height: 46px; margin-right: auto; text-decoration: none; }
+.brand:focus-visible { outline-offset: 6px; }
+.top > :not(.brand) { transition: opacity .25s, visibility .25s; }
+
+/* Ouverture : le logo se dessine au centre, puis rétrécit et se pose dans la barre.
+   Tout est en CSS : même si un script échoue, le voile s'en va. */
+.splash { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .js .splash { display: block; position: fixed; inset: 0; z-index: 19; background: var(--tint); pointer-events: none; animation: wk-voile .45s 1.55s ease-in both; }
+    .js .brand wk-logo { --zoom: 3.6; animation: wk-pose .7s 1.2s cubic-bezier(.7, 0, .15, 1) both; }
+    .js .top > :not(.brand) { animation: wk-menu .4s 1.7s ease-out backwards; }
+}
+@keyframes wk-voile { to { opacity: 0; visibility: hidden; } }
+@keyframes wk-pose { from { transform: translate(calc(50vw - var(--pad) - 50px), calc(50svh - 32px)) scale(var(--zoom)); } to { transform: none; } }
+@keyframes wk-menu { from { opacity: 0; } }
 .top nav { display: flex; gap: 1.7rem; }
 .top nav a { text-decoration: none; font-weight: 540; padding: .6rem 0; white-space: nowrap; }
 .top nav a:hover { text-decoration: underline; }
@@ -285,7 +298,7 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
 .contact .btn.line:hover { background: #fff; color: var(--ink); }
 .contact .btn:focus-visible { outline-color: #fff; }
 .contact .foot { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; max-width: var(--max); margin: clamp(3rem, 6vw, 5rem) auto 0; font-size: 1rem; border-top: 1px solid #3A3D46; padding-top: .7rem; }
-.foot span { margin-right: auto; padding: .6rem 0; }
+.foot span { display: flex; align-items: center; gap: 1rem; margin-right: auto; padding: .6rem 0; }
 .foot a { padding: .6rem 0; }
 
 /* ── Écrans plus petits ─────────────────────────────────── */
@@ -297,6 +310,8 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
     .apps .phone { top: 7%; }
 }
 @media (max-width: 860px) {
+    .brand { width: 100px; }   /* ouvert, le logo passe par-dessus le menu au lieu de le pousser */
+    .brand.open ~ * { opacity: 0; visibility: hidden; }
     .offer-list { grid-template-columns: 1fr; }
     .offer .btn { align-self: flex-start; }
     .det { grid-template-columns: 1fr; }
@@ -305,6 +320,7 @@ dialog::backdrop { background: rgba(20, 22, 26, .5); backdrop-filter: blur(7px);
     .skills { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
+    .js .brand wk-logo { --zoom: 2.5; }
     .top { gap: .5rem; }
     .top nav { display: none; }
     .top .btn { min-height: 44px; padding: .4rem .9rem; }

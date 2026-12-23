@@ -16,6 +16,8 @@ const SHOTS = vm.runInNewContext('(' + js.match(/var SHOTS = (\{[\s\S]*?\n\});/)
 const shots = Object.values(SHOTS).flat().map(s => 'Img/' + s[0] + '.webp');
 for (const f of shots.concat(all(/(?:src|href)="(Img\/[^"]+)"/g, html))) assert(fs.existsSync('src/' + f), 'fichier absent : ' + f);
 
+for (const f of all(/(?:src|href)="\.\/([^"]+)"/g, html)) assert(fs.existsSync('src/' + f), 'fichier absent : ' + f);
+
 // Chaque projet a sa démo et ses captures ; le jeu est toujours faisable
 const window = { matchMedia: () => ({ matches: true }) };
 vm.runInNewContext(fs.readFileSync('src/demos.js', 'utf8'), { window });

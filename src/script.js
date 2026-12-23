@@ -195,6 +195,7 @@ function setLang(l) {
     $$('[data-key]').forEach(function (el) { el.innerHTML = dict[el.dataset.key]; });
     langBtn.textContent = t('EN', 'FR'); langBtn.lang = t('en', 'fr');
     langBtn.setAttribute('aria-label', t('Switch to English', 'Passer en français'));
+    $('.brand').setAttribute('aria-label', t('Walid Koujdal, accueil', 'Walid Koujdal, home'));
     reel.setAttribute('aria-label', t('Projets', 'Projects'));
     reel.setAttribute('aria-roledescription', t('carrousel', 'carousel'));
     $('#g-prev').setAttribute('aria-label', t('Capture précédente', 'Previous screenshot'));
@@ -226,5 +227,7 @@ var saved; try { saved = localStorage.lang; } catch (e) { /* idem */ }
 if (saved === 'en') setLang('en');
 if (!CALM) track.classList.add('pre');
 go(Math.max(0, fromHash()), true);
-requestAnimationFrame(function () { requestAnimationFrame(function () { track.classList.remove('pre'); }); });
+// Les cartes se déploient quand le logo quitte le centre (1,2 s, voir « wk-pose »)
+var pose = $('wk-logo').getAnimations()[0];
+setTimeout(function () { track.classList.remove('pre'); }, pose ? Math.max(50, 1300 - (pose.currentTime || 0)) : 50);
 })();
