@@ -30,7 +30,7 @@ Walid Koujdal conçoit et développe des applications web et mobiles complètes,
 
 ## Contact
 
-- Email : walid.koujdal@gmail.com
+- Email : walidkoujdal@gmail.com
 - GitHub : https://github.com/w-koujdal
 - LinkedIn : https://fr.linkedin.com/in/walid-koujdal-2a516b27b
 - Portfolio : https://w-koujdal.github.io/
