@@ -196,6 +196,8 @@ function setLang(l) {
     lang = l; root.lang = l;
     var dict = l === 'en' ? EN : FR;
     $$('[data-key]').forEach(function (el) { el.innerHTML = dict[el.dataset.key]; });
+    // l'objet du mail est le nom de l'offre
+    $$('.offer').forEach(function (o) { var a = $('.btn', o); a.href = a.href.split('=')[0] + '=' + encodeURIComponent($('h3', o).textContent); });
     langBtn.textContent = t('EN', 'FR'); langBtn.lang = t('en', 'fr');
     langBtn.setAttribute('aria-label', t('Switch to English', 'Passer en français'));
     $('.brand').setAttribute('aria-label', t('Walid Koujdal, accueil', 'Walid Koujdal, home'));
