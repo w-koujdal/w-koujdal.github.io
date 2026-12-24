@@ -41,7 +41,7 @@ var EN = {
     o2_n: 'Full website', o2_p: '<small>from</small> €900', o2_d: '4 to 5 pages, more elaborate content and Google SEO. Launch, 2 rounds of changes and 1 month of follow-up included (fixes, small changes, design tweaks).', o2_a: 'Ask for a full website',
     o3_n: 'Custom app', o3_p: 'On request', o3_d: 'Android app or web tool with accounts, payments or data. We talk it through, then I send you a price.', o3_a: 'Ask for a quote',
     offers_fine: 'Domain name and hosting not included.', offers_malt: 'Book me on Malt',
-    malt_h: 'I also freelance on Malt', malt_d: 'Average response time: 1 hour. The quote, invoice and payment go through the platform.', malt_a: 'See my Malt profile',
+    malt_h: 'I also freelance on Malt', malt_d: 'The quote, invoice and payment go through the platform.', malt_a: 'See my Malt profile',
     bio_h: 'Simple, useful, well thought-out.',
     bio_1: 'I started out of curiosity, with HTML, CSS and JavaScript. Today I build complete applications, from the back-end to the interface, with care for accessibility, performance and aesthetics.',
     bio_2: 'I hold an IT Project Coordinator qualification: I can scope a project as well as code it.',
