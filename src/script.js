@@ -45,6 +45,7 @@ var EN = {
     bio_h: 'Simple, useful, well thought-out.',
     bio_1: 'I started out of curiosity, with HTML, CSS and JavaScript. Today I build complete applications, from the back-end to the interface, with care for accessibility, performance and aesthetics.',
     bio_2: 'I hold an IT Project Coordinator qualification: I can scope a project as well as code it.',
+    bio_3: 'I am based in Argenteuil, near Paris, and work remotely with businesses all over France.',
     inspect: '&lt;/&gt; Inspect',
     sk_t: 'Method', sk_d: 'Git / GitHub, project management (PMBOK), architecture, API testing, cloud (basics)',
     contact_h: 'An idea, a project?', contact_d: 'Tell me about it in two lines. I usually reply within the day.',

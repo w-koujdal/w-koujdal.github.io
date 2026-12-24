@@ -44,57 +44,128 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Walid Koujdal",
-        "url": "https://w-koujdal.github.io/",
-        "image": "https://w-koujdal.github.io/Img/Walid-portrait.webp",
-        "jobTitle": "Développeur Full Stack",
-        "description": "Développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android.",
-        "email": "walidkoujdal2003@gmail.com",
-        "sameAs": [
-            "https://github.com/w-koujdal",
-            "https://fr.linkedin.com/in/walid-koujdal-2a516b27b",
-            "https://www.malt.fr/profile/walidkoujdal",
-            "https://www.instagram.com/azog03/"
-        ],
-        "knowsAbout": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express", "MySQL", "Supabase", "PostgreSQL", "Stripe", "React Native", "Kotlin", "Jetpack Compose", "Flutter", "Tailwind CSS", "Bootstrap", "API REST", "Vue.js", "PHP", "Symfony", "SEO"],
-        "owns": [
+        "@graph": [
             {
-                "@type": "SoftwareApplication",
-                "name": "Prestly",
-                "url": "https://prestly.fr",
-                "applicationCategory": "BusinessApplication",
-                "description": "SaaS de gestion pour artisans du bâtiment indépendants : devis générés par IA, signature électronique, suivi des paiements et avis clients automatisés."
+                "@type": "Person",
+                "@id": "https://w-koujdal.github.io/#walid",
+                "name": "Walid Koujdal",
+                "url": "https://w-koujdal.github.io/",
+                "image": "https://w-koujdal.github.io/Img/Walid-portrait.webp",
+                "jobTitle": "Développeur web et mobile",
+                "description": "Développeur web et mobile : sites pour commerçants et artisans, SaaS et applications Android.",
+                "email": "walidkoujdal2003@gmail.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Argenteuil",
+                    "postalCode": "95100",
+                    "addressCountry": "FR"
+                },
+                "sameAs": ["https://github.com/w-koujdal", "https://fr.linkedin.com/in/walid-koujdal-2a516b27b", "https://www.malt.fr/profile/walidkoujdal", "https://www.instagram.com/azog03/"],
+                "knowsAbout": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express", "MySQL", "Supabase", "PostgreSQL", "Stripe", "React Native", "Kotlin", "Jetpack Compose", "Flutter", "Tailwind CSS", "Bootstrap", "API REST", "Vue.js", "PHP", "Symfony", "SEO"],
+                "owns": [
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "Prestly",
+                        "url": "https://prestly.fr",
+                        "applicationCategory": "BusinessApplication",
+                        "description": "SaaS de gestion pour artisans du bâtiment indépendants : devis générés par IA, signature électronique, suivi des paiements et avis clients automatisés."
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "Trieur",
+                        "url": "https://github.com/w-koujdal/trieur",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Android",
+                        "description": "Retrouve n'importe quelle capture, photo ou PDF par le texte qu'il contient. OCR 100 % sur le téléphone."
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "Trieur PC",
+                        "url": "https://github.com/w-koujdal/trieur-pc",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Windows",
+                        "description": "Compagnon Windows du Trieur : recherche dans les fichiers du PC depuis le téléphone, et inversement, sur le même Wi-Fi."
+                    },
+                    {
+                        "@type": "VideoGame",
+                        "name": "Sortilivres",
+                        "alternateName": "Spellshelf",
+                        "url": "https://play.google.com/store/apps/details?id=com.fioles.jeu",
+                        "operatingSystem": "Android",
+                        "description": "Jeu de réflexion : ranger une bibliothèque enchantée, une école de magie par étagère."
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "Fait ?",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Android",
+                        "description": "Noter en un appui qu'une tâche est faite, avec photo preuve, rappels et check-list lue à voix haute."
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "Sens",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Android",
+                        "description": "Prise de notes avec recherche sémantique 100 % sur le téléphone, dictée vocale et tags suggérés par IA."
+                    }
+                ],
+                "makesOffer": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Petit site",
+                            "description": "Une page adaptée au mobile, avec un formulaire ou un lien Instagram."
+                        },
+                        "areaServed": {
+                            "@type": "Country",
+                            "name": "France"
+                        },
+                        "priceSpecification": {
+                            "@type": "PriceSpecification",
+                            "minPrice": 300,
+                            "priceCurrency": "EUR"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Site complet",
+                            "description": "4 à 5 pages, un contenu plus travaillé et le référencement Google."
+                        },
+                        "areaServed": {
+                            "@type": "Country",
+                            "name": "France"
+                        },
+                        "priceSpecification": {
+                            "@type": "PriceSpecification",
+                            "minPrice": 700,
+                            "priceCurrency": "EUR"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Application sur mesure",
+                            "description": "Application Android ou outil web avec comptes, paiement ou données, sur devis."
+                        },
+                        "areaServed": {
+                            "@type": "Country",
+                            "name": "France"
+                        }
+                    }
+                ]
             },
             {
                 "@type": "WebSite",
                 "name": "Berber Candy",
                 "url": "https://berber-candy.vercel.app/",
-                "description": "Site pour un traiteur artisanal, construit autour d'un formulaire qui rédige la demande de commande et l'envoie sur Instagram."
-            },
-            {
-                "@type": "SoftwareApplication",
-                "name": "Trieur",
-                "url": "https://github.com/w-koujdal/trieur",
-                "applicationCategory": "UtilitiesApplication",
-                "operatingSystem": "Android",
-                "description": "Retrouve n'importe quelle capture, photo ou PDF par le texte qu'il contient. OCR 100 % sur le téléphone."
-            },
-            {
-                "@type": "SoftwareApplication",
-                "name": "Trieur PC",
-                "url": "https://github.com/w-koujdal/trieur-pc",
-                "applicationCategory": "UtilitiesApplication",
-                "operatingSystem": "Windows",
-                "description": "Compagnon Windows du Trieur : recherche dans les fichiers du PC depuis le téléphone, et inversement, sur le même Wi-Fi."
-            },
-            {
-                "@type": "VideoGame",
-                "name": "Sortilivres",
-                "alternateName": "Spellshelf",
-                "url": "https://play.google.com/store/apps/details?id=com.fioles.jeu",
-                "operatingSystem": "Android",
-                "description": "Jeu de réflexion : ranger une bibliothèque enchantée, une école de magie par étagère."
+                "description": "Site pour un traiteur artisanal, construit autour d'un formulaire qui rédige la demande de commande et l'envoie sur Instagram.",
+                "creator": {
+                    "@id": "https://w-koujdal.github.io/#walid"
+                }
             }
         ]
     }
@@ -279,6 +350,7 @@
         <h2 id="profil-h" data-tag="h2.philosophie" data-key="bio_h">Simple, utile, bien pensé.</h2>
         <p data-tag="p.parcours" data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
         <p data-tag="p.diplome" data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
+        <p data-tag="p.ville" data-key="bio_3">Je suis basé à Argenteuil (95) et je travaille à distance avec des commerces partout en France.</p>
         <p class="cta" data-tag="p.liens"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
         <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a></p>
     </div>

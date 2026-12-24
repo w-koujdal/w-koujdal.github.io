@@ -1,6 +1,6 @@
 # Walid Koujdal
 
-> Développeur Full Stack basé en France, spécialisé en React, Next.js, Node.js et architectures cloud.
+> Développeur web et mobile basé à Argenteuil (95), à distance pour des commerces partout en France, spécialisé en React, Next.js, Node.js et architectures cloud.
 
 Walid Koujdal conçoit et développe des applications web et mobiles complètes, du back-end à l'interface, avec une attention particulière portée à l'accessibilité, la performance et la sécurité.
 
