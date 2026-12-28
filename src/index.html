@@ -28,7 +28,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
     <link href="./styles.css" rel="stylesheet">
 
     <!-- Nom du site affiché par Google au-dessus du titre (à la place de « GitHub ») -->
@@ -183,7 +183,7 @@
         <a href="#offres" data-key="nav_offers">Tarifs</a>
     </nav>
     <button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
-    <a class="btn" href="#contact" data-key="nav_contact">Me contacter</a>
+    <a class="btn go" href="#contact" data-key="nav_contact">Me contacter</a>
 </header>
 
 <main id="top">
@@ -192,9 +192,10 @@
         <h1 data-key="h1">Je crée votre site web ou votre&nbsp;application.</h1>
         <p class="lead" data-key="lead">Développeur web et mobile, je m'occupe de tout, du design à la mise en ligne.</p>
         <p class="cta">
-            <a class="btn" href="#contact" data-key="cta_contact">Parler de votre projet</a>
+            <a class="btn go" href="#contact" data-key="cta_contact">Décrire mon projet</a>
             <a class="btn line" href="#offres" data-key="cta_offers">Voir les tarifs</a>
             <a class="btn line malt" href="https://www.malt.fr/profile/walidkoujdal" target="_blank" rel="noopener"><span class="sr" data-key="offers_malt">Me réserver sur Malt</span><img src="Img/malt.svg" alt="" width="77" height="22"></a>
+            <a class="btn line insta" href="https://www.instagram.com/azog03/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r=".6"/></svg></a>
         </p>
     </div>
 
@@ -348,17 +349,15 @@
     </div>
     <div class="bio">
         <h2 id="profil-h" data-tag="h2.philosophie" data-key="bio_h">Simple, utile, bien pensé.</h2>
-        <p data-tag="p.parcours" data-key="bio_1">J'ai commencé par curiosité, avec HTML, CSS et JavaScript. Aujourd'hui je conçois des applications complètes, du back-end à l'interface, en soignant l'accessibilité, la performance et l'esthétique.</p>
-        <p data-tag="p.diplome" data-key="bio_2">Je suis titulaire d'un titre de Coordinateur de projets informatiques&nbsp;: je sais cadrer un projet autant que le coder.</p>
-        <p data-tag="p.ville" data-key="bio_3">Je suis basé à Argenteuil (95) et je travaille à distance avec des commerces partout en France.</p>
+        <p data-tag="p.parcours" data-key="bio_1">Développeur web et mobile, je suis titulaire d'un Bachelor Informatique, titre RNCP de niveau&nbsp;6 (bac&nbsp;+&nbsp;3) «&nbsp;Coordinateur de projets informatiques&nbsp;». Je conçois votre site ou votre application de bout en bout, depuis Argenteuil (95) et à distance partout en France.</p>
         <p class="cta" data-tag="p.liens"><a class="btn line" href="Img/CV_Walid_KOUJDAL.pdf" target="_blank" rel="noopener" data-key="cta_cv">Mon CV</a>
         <a class="btn line" href="https://g.page/r/CVMINAtd4TafEBM/review" target="_blank" rel="noopener noreferrer" data-key="review">Laisser un avis Google</a></p>
     </div>
-    <dl class="skills" data-tag="dl.competences">
-        <div><dt>Front-end</dt><dd>JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, Bootstrap, HTML / CSS</dd></div>
-        <div><dt>Back-end</dt><dd>Node.js, Express, API REST, JWT, PHP, Symfony, MySQL, Supabase (PostgreSQL), Stripe</dd></div>
-        <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, React Native, Flutter</dd></div>
-        <div><dt data-key="sk_t">Méthode</dt><dd data-key="sk_d">Git / GitHub, gestion de projet (PMBOK), architecture, tests API, cloud (bases)</dd></div>
+    <dl class="skills" data-tag="dl.solutions">
+        <div><dt data-key="s1_t">Être trouvé</dt><dd data-key="s1_d">Un site clair, rapide sur mobile et préparé pour Google.</dd></div>
+        <div><dt data-key="s2_t">Recevoir des demandes complètes</dt><dd data-key="s2_d">Un formulaire qui pose les bonnes questions à votre place, comme pour Berber Candy.</dd></div>
+        <div><dt data-key="s3_t">Passer moins de temps sur l'administratif</dt><dd data-key="s3_d">Devis, signatures et suivi des paiements au même endroit, comme dans Prestly.</dd></div>
+        <div><dt data-key="s4_t">Mettre l'IA au travail</dt><dd data-key="s4_d">Des outils qui rédigent, trient et retrouvent l'information à votre place.</dd></div>
     </dl>
 </section>
 
@@ -369,19 +368,19 @@
             <h3 data-key="o1_n">Petit site</h3>
             <p class="price" data-key="o1_p"><small>dès</small> 300&nbsp;€</p>
             <p data-key="o1_d">Une page adaptée au mobile, avec un formulaire ou un lien Instagram. Mise en ligne, 2&nbsp;séries de retouches et 1&nbsp;mois de suivi compris (corrections, petits changements).</p>
-            <a class="btn line" href="mailto:walidkoujdal2003@gmail.com?subject=Petit%20site" data-key="o1_a">Demander un petit site</a>
+            <a class="btn line" href="#contact" data-key="o1_a">Demander un petit site</a>
         </div>
         <div class="offer">
             <h3 data-key="o2_n">Site complet</h3>
             <p class="price" data-key="o2_p"><small>dès</small> 700&nbsp;€</p>
             <p data-key="o2_d">4 à 5 pages, un contenu plus travaillé et le référencement Google. Mise en ligne, 2&nbsp;séries de retouches et 1&nbsp;mois de suivi compris (corrections, petits changements, retouches du design).</p>
-            <a class="btn line" href="mailto:walidkoujdal2003@gmail.com?subject=Site%20complet" data-key="o2_a">Demander un site complet</a>
+            <a class="btn line" href="#contact" data-key="o2_a">Demander un site complet</a>
         </div>
         <div class="offer">
             <h3 data-key="o3_n">Application sur mesure</h3>
             <p class="price" data-key="o3_p">Sur devis</p>
             <p data-key="o3_d">Application Android ou outil web avec comptes, paiement ou données. On en parle, je vous envoie un prix.</p>
-            <a class="btn line" href="mailto:walidkoujdal2003@gmail.com?subject=Application%20sur%20mesure" data-key="o3_a">Demander un devis</a>
+            <a class="btn line" href="#contact" data-key="o3_a">Demander un devis</a>
         </div>
     </div>
     <p class="fine" data-key="offers_fine">Nom de domaine et hébergement non compris.</p>
@@ -395,11 +394,76 @@
 
 <footer class="contact" id="contact">
     <h2 data-key="contact_h">Une idée, un projet&nbsp;?</h2>
-    <p data-key="contact_d">Racontez-le-moi en deux lignes. Je réponds généralement dans la journée.</p>
+    <p data-key="contact_d">Quatre petites étapes, et c'est envoyé. Je réponds généralement dans la journée.</p>
+    <form id="ask" class="quiz" action="https://formspree.io/f/mzegoeyj" method="POST">
+        <div class="bar pick">
+            <button type="button" id="back"><span aria-hidden="true">&#8592;</span> <span data-key="back">Retour</span></button>
+            <p id="step"></p>
+            <p class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+        </div>
+        <section class="step pick" id="s-need" aria-labelledby="t-need">
+            <h3 id="t-need" tabindex="-1" data-key="t_need">De quoi avez-vous besoin ?</h3>
+            <div class="keys">
+                <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
+                <button type="button" data-key="need_0">un petit site</button>
+                <button type="button" data-key="need_1">un site complet</button>
+                <button type="button" data-key="need_2">une application</button>
+                <button type="button" data-key="need_3">refaire mon site</button>
+                <button type="button" data-key="need_4">un outil sur mesure</button>
+                <button type="button" data-key="need_5">ajouter de l'IA</button>
+                <button type="button" data-key="need_6">je ne sais pas encore</button>
+            </div>
+            <input type="hidden" name="besoin">
+        </section>
+        <section class="step pick" id="s-for" aria-labelledby="t-for">
+            <h3 id="t-for" tabindex="-1" data-key="t_for">C'est pour qui ?</h3>
+            <div class="keys">
+                <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
+                <button type="button" data-key="for_0">un commerce</button>
+                <button type="button" data-key="for_1">un restaurant</button>
+                <button type="button" data-key="for_2">un artisan</button>
+                <button type="button" data-key="for_3">une entreprise</button>
+                <button type="button" data-key="for_4">une association</button>
+                <button type="button" data-key="for_5">un projet perso</button>
+                <button type="button" data-key="for_6">autre chose</button>
+            </div>
+            <input type="hidden" name="pour">
+        </section>
+        <section class="step pick" id="s-when" aria-labelledby="t-when">
+            <h3 id="t-when" tabindex="-1" data-key="t_when">Pour quand ?</h3>
+            <div class="keys">
+                <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
+                <button type="button" data-key="when_0">dès que possible</button>
+                <button type="button" data-key="when_1">d'ici un mois</button>
+                <button type="button" data-key="when_2">d'ici trois mois</button>
+                <button type="button" data-key="when_3">cette année</button>
+                <button type="button" data-key="when_4">rien ne presse</button>
+            </div>
+            <input type="hidden" name="delai">
+        </section>
+        <section class="step" id="s-you" aria-labelledby="t-you">
+            <h3 id="t-you" tabindex="-1" data-key="t_you">Où vous répondre&nbsp;?</h3>
+            <p class="recap pick"></p>
+            <label><span data-key="l_name">Votre nom</span><input type="text" id="f-name" name="name" autocomplete="name" required></label>
+            <label><span data-key="l_email">Votre e-mail</span><input type="email" id="f-email" name="email" autocomplete="email" required></label>
+            <label class="wide"><span data-key="l_msg">Des précisions (facultatif)</span><textarea id="f-msg" name="message" rows="3"></textarea></label>
+            <button class="btn go wide" data-key="l_send">Envoyer mon message</button>
+        </section>
+        <section class="step" id="s-done" aria-labelledby="t-done" hidden>
+            <p class="tick" aria-hidden="true">{<b>&#10003;</b>}</p>
+            <h3 id="t-done" tabindex="-1" data-key="t_done">Message envoyé, merci&nbsp;!</h3>
+            <p data-key="done_d">Je réponds généralement dans la journée.</p>
+        </section>
+        <!-- Piège à robots : Formspree ignore l'envoi si ce champ est rempli -->
+        <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <p id="sent" role="status"></p>
+        <button type="button" id="raw" class="pick" aria-expanded="false" aria-controls="src" data-key="raw">&lt;/&gt; Voir en code</button>
+        <pre id="src" hidden></pre>
+    </form>
     <p class="cta">
-        <a class="btn" href="mailto:walidkoujdal2003@gmail.com">walidkoujdal2003@gmail.com</a>
+        <a class="btn line" href="mailto:walidkoujdal2003@gmail.com">walidkoujdal2003@gmail.com</a>
         <button type="button" class="btn line" id="copy" data-key="copy">Copier l'adresse</button>
-        <a class="btn line" href="https://www.instagram.com/azog03/" target="_blank" rel="noopener">Instagram @azog03</a>
+        <a class="btn line insta" href="https://www.instagram.com/azog03/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r=".6"/></svg>Instagram @azog03</a>
     </p>
     <p class="foot">
         <span><img src="Img/logo-fixe-fond-sombre.svg" alt="Walid Koujdal" width="178" height="32" loading="lazy">&copy; 2026</span>

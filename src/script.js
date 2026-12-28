@@ -9,7 +9,7 @@ var EN = {
     skip: 'Skip to projects', nav_projects: 'Projects', nav_offers: 'Prices', nav_profile: 'About', nav_contact: 'Contact me',
     h1: 'I build your website or your&nbsp;app.',
     lead: 'Web and mobile developer, I handle everything, from design to launch.',
-    cta_contact: 'Talk about your project', cta_cv: 'My resume', cta_offers: 'See prices',
+    cta_contact: 'Describe my project', cta_cv: 'My resume', cta_offers: 'See prices',
     name_sorti: 'Spellshelf',
     k_berber: 'Website for a caterer', k_prestly: 'Online software for craftspeople', k_trieur: 'Android app', k_fait: 'Android app', k_pc: 'Windows software', k_sens: 'Android app', k_sorti: 'Android game',
     try: 'Try the mini demo', more: 'Details and screenshots', demo_note: 'Simplified version: the real product does more.', visit: 'Visit the site', code: 'View the code', play: 'Play on Android', close: 'Close',
@@ -43,12 +43,18 @@ var EN = {
     offers_fine: 'Domain name and hosting not included.', offers_malt: 'Book me on Malt',
     malt_h: 'I also freelance on Malt', malt_d: 'The quote, invoice and payment go through the platform.', malt_a: 'See my Malt profile',
     bio_h: 'Simple, useful, well thought-out.',
-    bio_1: 'I started out of curiosity, with HTML, CSS and JavaScript. Today I build complete applications, from the back-end to the interface, with care for accessibility, performance and aesthetics.',
-    bio_2: 'I hold an IT Project Coordinator qualification: I can scope a project as well as code it.',
-    bio_3: 'I am based in Argenteuil, near Paris, and work remotely with businesses all over France.',
+    bio_1: 'Web and mobile developer with a Bachelor in Computer Science, a French state-registered qualification (RNCP level 6) in IT project coordination. I build your website or application end to end, from Argenteuil, near Paris, and remotely all over France.',
     inspect: '&lt;/&gt; Inspect',
-    sk_t: 'Method', sk_d: 'Git / GitHub, project management (PMBOK), architecture, API testing, cloud (basics)',
-    contact_h: 'An idea, a project?', contact_d: 'Tell me about it in two lines. I usually reply within the day.',
+    s1_t: 'Get found', s1_d: 'A clear website, fast on mobile and ready for Google.',
+    s2_t: 'Receive complete requests', s2_d: 'A form that asks the right questions for you, as on Berber Candy.',
+    s3_t: 'Spend less time on paperwork', s3_d: 'Quotes, signatures and payment tracking in one place, as in Prestly.',
+    s4_t: 'Put AI to work', s4_d: 'Tools that write, sort and find information for you.',
+    contact_h: 'An idea, a project?', contact_d: 'Four short steps, and it is sent. I usually reply within the day.',
+    back: 'Back', t_you: 'Where can I reply?', l_name: 'Your name', l_email: 'Your email', l_msg: 'Anything else (optional)', l_send: 'Send my message',
+    t_done: 'Message sent, thank you!', done_d: 'I usually reply within the day.', raw: '&lt;/&gt; View as code',
+    t_need: 'What do you need?', need_0: 'a small website', need_1: 'a full website', need_2: 'an app', need_3: 'redo my website', need_4: 'a custom tool', need_5: 'add some AI', need_6: 'not sure yet',
+    t_for: 'Who is it for?', for_0: 'a shop', for_1: 'a restaurant', for_2: 'a craftsperson', for_3: 'a company', for_4: 'a non-profit', for_5: 'a personal project', for_6: 'something else',
+    t_when: 'By when?', when_0: 'as soon as possible', when_1: 'within a month', when_2: 'within three months', when_3: 'this year', when_4: 'no rush',
     copy: 'Copy the address', review: 'Leave a Google review'
 };
 
@@ -197,8 +203,6 @@ function setLang(l) {
     lang = l; root.lang = l;
     var dict = l === 'en' ? EN : FR;
     $$('[data-key]').forEach(function (el) { el.innerHTML = dict[el.dataset.key]; });
-    // l'objet du mail est le nom de l'offre
-    $$('.offer').forEach(function (o) { var a = $('.btn', o); a.href = a.href.split('=')[0] + '=' + encodeURIComponent($('h3', o).textContent); });
     langBtn.textContent = t('EN', 'FR'); langBtn.lang = t('en', 'fr');
     langBtn.setAttribute('aria-label', t('Switch to English', 'Passer en français'));
     $('.brand').setAttribute('aria-label', t('Walid Koujdal, accueil', 'Walid Koujdal, home'));
@@ -206,6 +210,7 @@ function setLang(l) {
     reel.setAttribute('aria-roledescription', t('carrousel', 'carousel'));
     $('#g-prev').setAttribute('aria-label', t('Capture précédente', 'Previous screenshot'));
     $('#g-next').setAttribute('aria-label', t('Capture suivante', 'Next screenshot'));
+    paint();
     label();
     try { localStorage.lang = l; } catch (e) { /* navigation privée : on n'enregistre pas */ }
 }
@@ -217,6 +222,77 @@ new ResizeObserver(function () { $('#size').textContent = Math.round(face.offset
 inspect.onclick = function () { inspect.setAttribute('aria-pressed', $('.profile').classList.toggle('inspect')); };
 
 /* ── Contact ────────────────────────────────────────────── */
+// Le formulaire avance une question à la fois. Sans JavaScript, il reste nom, e-mail et précisions, et l'envoi marche quand même.
+var ask = $('#ask'), sent = $('#sent'), src = $('#src'), steps = $$('.step', ask), asks = steps.slice(0, 3), at = 0;
+ask.noValidate = true;   // les oublis sont signalés en bas du formulaire, dans la langue de la page
+function answer(s) { return $('[aria-pressed="true"]', s); }
+function out(s, kind) { sent.textContent = s; sent.dataset.kind = kind || ''; }
+function paint() {
+    $('#step').textContent = at < 4 ? t('Étape ', 'Step ') + (at + 1) + t(' sur ', ' of ') + 4 : '';
+    $$('.bars i').forEach(function (b, i) { b.classList.toggle('on', i <= at); });
+    $('#back').style.visibility = at && at < 4 ? '' : 'hidden';
+    $('.recap').textContent = '';
+    asks.forEach(function (s, i) {
+        var a = answer(s); $('input', s).value = a ? a.textContent : '';
+        if (!a) return;
+        var b = document.createElement('button');   // toucher une réponse permet de la changer
+        b.type = 'button'; b.textContent = a.textContent; b.setAttribute('aria-label', t('Modifier : ', 'Change: ') + a.textContent);
+        b.onclick = function () { show(i, true); };
+        $('.recap').appendChild(b);
+    });
+    code();
+}
+function show(i, focus) {
+    at = i; steps.forEach(function (s, k) { s.hidden = k !== i; }); out(''); paint();
+    if (focus) $('h3', steps[i]).focus({ preventScroll: true });
+}
+function next(focus) { var i = asks.findIndex(function (s) { return !answer(s); }); show(i < 0 ? 3 : i, focus); }
+function set(s, key) { $$('.keys button', s).forEach(function (k) { k.setAttribute('aria-pressed', k === key); }); }
+asks.forEach(function (s) {
+    var keys = $$('.keys button', s);
+    s.style.setProperty('--count', keys.length - 1);
+    keys.forEach(function (k, i) {
+        k.style.setProperty('--i', i);
+        // Les accolades se referment sur la réponse, puis la question suivante s'ouvre
+        k.onclick = function () {
+            if (s.classList.contains('closing')) return;
+            k.classList.add('chosen'); s.classList.add('closing');
+            setTimeout(function () { k.classList.remove('chosen'); s.classList.remove('closing'); set(s, k); next(true); }, CALM ? 0 : 620);
+        };
+    });
+    s.addEventListener('keydown', function (e) { var k = keys[e.key - 1]; if (k) k.click(); });   // 1 à 7 au clavier
+});
+$('#back').onclick = function () { show(at - 1, true); };
+// Clin d'œil : les réponses, écrites en JavaScript
+function code() {
+    var row = function (k, v) { return '  ' + k + ': ' + JSON.stringify(v || '') + ',\n'; }, v = function (n) { return ask.elements[n].value; };
+    src.textContent = 'const ' + t('projet', 'project') + ' = {\n' + row(t('besoin', 'need'), v('besoin')) + row(t('pour', 'for'), v('pour')) + row(t('délai', 'timing'), v('delai'))
+        + row(t('nom', 'name'), v('name')) + row('email', v('email')) + row(t('détails', 'details'), v('message')) + '};\nwalid.' + t('envoyer(projet);', 'send(project);');
+}
+$('#raw').onclick = function () { src.hidden = !src.hidden; this.setAttribute('aria-expanded', !src.hidden); };
+ask.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); if (sent.dataset.kind === 'bad') out(''); code(); });
+ask.onsubmit = function (e) {
+    e.preventDefault();
+    if (at !== 3) return;
+    var name = $('#f-name'), email = $('#f-email'), send = $('.go', ask), miss = [];
+    if (!name.value.trim()) miss.push([name, t('votre nom', 'your name')]);
+    if (!email.value || !email.validity.valid) miss.push([email, t('un e-mail valide', 'a valid email')]);
+    if (miss.length) {
+        miss.forEach(function (m) { m[0].setAttribute('aria-invalid', 'true'); });
+        miss[0][0].focus();
+        return out(t('Il manque ', 'Missing: ') + miss.map(function (m) { return m[1]; }).join(t(' et ', ' and ')) + '.', 'bad');
+    }
+    send.disabled = true; out(t('Envoi en cours…', 'Sending…'));
+    fetch(ask.action, { method: 'POST', body: new FormData(ask), headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        ask.reset(); asks.forEach(function (s) { set(s); }); show(4, true);
+    }).catch(function () {
+        out(t('L\'envoi a échoué. Réessayez, ou écrivez-moi par e-mail ci-dessous.', 'Sending failed. Try again, or email me using the address below.'), 'bad');
+    }).then(function () { send.disabled = false; });
+};
+// « Demander… » mène au formulaire, première question déjà répondue (mêmes offres, même ordre)
+$$('.offer .btn').forEach(function (b, i) { b.addEventListener('click', function () { set(asks[0], $$('.keys button', asks[0])[i]); next(); }); });
+show(0);
 var copy = $('#copy');
 copy.onclick = function () {
     navigator.clipboard.writeText('walidkoujdal2003@gmail.com').then(function () {
