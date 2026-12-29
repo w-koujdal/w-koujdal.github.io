@@ -49,12 +49,12 @@ var EN = {
     s2_t: 'Receive complete requests', s2_d: 'A form that asks the right questions for you, as on Berber Candy.',
     s3_t: 'Spend less time on paperwork', s3_d: 'Quotes, signatures and payment tracking in one place, as in Prestly.',
     s4_t: 'Put AI to work', s4_d: 'Tools that write, sort and find information for you.',
-    contact_h: 'An idea, a project?', contact_d: 'Four short steps, and it is sent. I usually reply within the day.',
-    back: 'Back', t_you: 'Where can I reply?', l_name: 'Your name', l_email: 'Your email', l_msg: 'Anything else (optional)', l_send: 'Send my message',
-    t_done: 'Message sent, thank you!', done_d: 'I usually reply within the day.', raw: '&lt;/&gt; View as code',
-    t_need: 'What do you need?', need_0: 'a small website', need_1: 'a full website', need_2: 'an app', need_3: 'redo my website', need_4: 'a custom tool', need_5: 'add some AI', need_6: 'not sure yet',
-    t_for: 'Who is it for?', for_0: 'a shop', for_1: 'a restaurant', for_2: 'a craftsperson', for_3: 'a company', for_4: 'a non-profit', for_5: 'a personal project', for_6: 'something else',
-    t_when: 'By when?', when_0: 'as soon as possible', when_1: 'within a month', when_2: 'within three months', when_3: 'this year', when_4: 'no rush',
+    contact_h: 'Tell me about your project', contact_d: 'Three questions, then your contact details. I reply by email, usually within the day.',
+    back: 'Back', t_you: 'Who should I reply to?', l_name: 'Your name', l_email: 'Your email', l_msg: 'Your project in a few words (optional)', l_send: 'Send my request',
+    t_done: 'Your request has been sent, thank you!', done_d: 'I will reply by email, usually within the day.', raw: '&lt;/&gt; View my request as code',
+    t_need: 'What do you want to do?', need_0: 'create a small website', need_1: 'create a full website', need_2: 'create an app', need_3: 'redo my current website', need_4: 'create a custom tool', need_5: 'add AI to my website', need_6: 'I don\'t know yet',
+    t_for: 'Who is this project for?', for_0: 'a shop', for_1: 'a restaurant', for_2: 'a craftsperson', for_3: 'a company', for_4: 'a non-profit', for_5: 'me, for personal use', for_6: 'someone else',
+    t_when: 'When do you need it?', when_0: 'as soon as possible', when_1: 'within a month', when_2: 'within three months', when_3: 'within a year', when_4: 'I have no set date',
     copy: 'Copy the address', review: 'Leave a Google review'
 };
 
@@ -231,12 +231,15 @@ function paint() {
     $('#step').textContent = at < 4 ? t('Étape ', 'Step ') + (at + 1) + t(' sur ', ' of ') + 4 : '';
     $$('.bars i').forEach(function (b, i) { b.classList.toggle('on', i <= at); });
     $('#back').style.visibility = at && at < 4 ? '' : 'hidden';
+    $('#raw').hidden = at !== 3;   // rien à montrer avant les réponses, ni après l'envoi
+    if (at !== 3) { src.hidden = true; $('#raw').setAttribute('aria-expanded', 'false'); }
     $('.recap').textContent = '';
     asks.forEach(function (s, i) {
         var a = answer(s); $('input', s).value = a ? a.textContent : '';
         if (!a) return;
         var b = document.createElement('button');   // toucher une réponse permet de la changer
-        b.type = 'button'; b.textContent = a.textContent; b.setAttribute('aria-label', t('Modifier : ', 'Change: ') + a.textContent);
+        b.type = 'button'; b.textContent = [t('Projet : ', 'Project: '), t('Pour : ', 'For: '), t('Délai : ', 'Timing: ')][i] + a.textContent;
+        b.setAttribute('aria-label', t('Modifier, ', 'Change, ') + b.textContent);
         b.onclick = function () { show(i, true); };
         $('.recap').appendChild(b);
     });
@@ -267,7 +270,7 @@ $('#back').onclick = function () { show(at - 1, true); };
 function code() {
     var row = function (k, v) { return '  ' + k + ': ' + JSON.stringify(v || '') + ',\n'; }, v = function (n) { return ask.elements[n].value; };
     src.textContent = 'const ' + t('projet', 'project') + ' = {\n' + row(t('besoin', 'need'), v('besoin')) + row(t('pour', 'for'), v('pour')) + row(t('délai', 'timing'), v('delai'))
-        + row(t('nom', 'name'), v('name')) + row('email', v('email')) + row(t('détails', 'details'), v('message')) + '};\nwalid.' + t('envoyer(projet);', 'send(project);');
+        + row(t('nom', 'name'), v('name')) + row('email', v('email')) + row(t('détails', 'details'), v('message')) + '};\n' + t('envoyer(projet, "Walid");', 'send(project, "Walid");');
 }
 $('#raw').onclick = function () { src.hidden = !src.hidden; this.setAttribute('aria-expanded', !src.hidden); };
 ask.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); if (sent.dataset.kind === 'bad') out(''); code(); });
@@ -287,7 +290,7 @@ ask.onsubmit = function (e) {
         if (!r.ok) throw new Error(r.status);
         ask.reset(); asks.forEach(function (s) { set(s); }); show(4, true);
     }).catch(function () {
-        out(t('L\'envoi a échoué. Réessayez, ou écrivez-moi par e-mail ci-dessous.', 'Sending failed. Try again, or email me using the address below.'), 'bad');
+        out(t('L\'envoi a échoué. Réessayez, ou écrivez-moi à l\'adresse e-mail ci-dessous.', 'Sending failed. Try again, or write to the email address below.'), 'bad');
     }).then(function () { send.disabled = false; });
 };
 // « Demander… » mène au formulaire, première question déjà répondue (mêmes offres, même ordre)

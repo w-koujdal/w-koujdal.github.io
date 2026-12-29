@@ -393,8 +393,8 @@
 </main>
 
 <footer class="contact" id="contact">
-    <h2 data-key="contact_h">Une idée, un projet&nbsp;?</h2>
-    <p data-key="contact_d">Quatre petites étapes, et c'est envoyé. Je réponds généralement dans la journée.</p>
+    <h2 data-key="contact_h">Parlez-moi de votre projet</h2>
+    <p data-key="contact_d">Trois questions, puis vos coordonnées. Je vous réponds par e-mail, généralement dans la journée.</p>
     <form id="ask" class="quiz" action="https://formspree.io/f/mzegoeyj" method="POST">
         <div class="bar pick">
             <button type="button" id="back"><span aria-hidden="true">&#8592;</span> <span data-key="back">Retour</span></button>
@@ -402,21 +402,21 @@
             <p class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
         </div>
         <section class="step pick" id="s-need" aria-labelledby="t-need">
-            <h3 id="t-need" tabindex="-1" data-key="t_need">De quoi avez-vous besoin ?</h3>
+            <h3 id="t-need" tabindex="-1" data-key="t_need">Que voulez-vous faire&nbsp;?</h3>
             <div class="keys">
                 <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
-                <button type="button" data-key="need_0">un petit site</button>
-                <button type="button" data-key="need_1">un site complet</button>
-                <button type="button" data-key="need_2">une application</button>
-                <button type="button" data-key="need_3">refaire mon site</button>
-                <button type="button" data-key="need_4">un outil sur mesure</button>
-                <button type="button" data-key="need_5">ajouter de l'IA</button>
+                <button type="button" data-key="need_0">créer un petit site</button>
+                <button type="button" data-key="need_1">créer un site complet</button>
+                <button type="button" data-key="need_2">créer une application</button>
+                <button type="button" data-key="need_3">refaire mon site actuel</button>
+                <button type="button" data-key="need_4">créer un outil sur mesure</button>
+                <button type="button" data-key="need_5">ajouter de l'IA à mon site</button>
                 <button type="button" data-key="need_6">je ne sais pas encore</button>
             </div>
             <input type="hidden" name="besoin">
         </section>
         <section class="step pick" id="s-for" aria-labelledby="t-for">
-            <h3 id="t-for" tabindex="-1" data-key="t_for">C'est pour qui ?</h3>
+            <h3 id="t-for" tabindex="-1" data-key="t_for">Pour qui est ce projet&nbsp;?</h3>
             <div class="keys">
                 <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
                 <button type="button" data-key="for_0">un commerce</button>
@@ -424,40 +424,40 @@
                 <button type="button" data-key="for_2">un artisan</button>
                 <button type="button" data-key="for_3">une entreprise</button>
                 <button type="button" data-key="for_4">une association</button>
-                <button type="button" data-key="for_5">un projet perso</button>
-                <button type="button" data-key="for_6">autre chose</button>
+                <button type="button" data-key="for_5">moi, à titre personnel</button>
+                <button type="button" data-key="for_6">quelqu'un d'autre</button>
             </div>
             <input type="hidden" name="pour">
         </section>
         <section class="step pick" id="s-when" aria-labelledby="t-when">
-            <h3 id="t-when" tabindex="-1" data-key="t_when">Pour quand ?</h3>
+            <h3 id="t-when" tabindex="-1" data-key="t_when">Pour quand en avez-vous besoin&nbsp;?</h3>
             <div class="keys">
                 <svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg><svg viewBox="0 0 40 200" aria-hidden="true"><path d="M34 4C14 4 22 40 20 72 19 90 14 98 4 100c10 2 15 10 16 28 2 32-6 68 14 68"/></svg>
                 <button type="button" data-key="when_0">dès que possible</button>
                 <button type="button" data-key="when_1">d'ici un mois</button>
                 <button type="button" data-key="when_2">d'ici trois mois</button>
-                <button type="button" data-key="when_3">cette année</button>
-                <button type="button" data-key="when_4">rien ne presse</button>
+                <button type="button" data-key="when_3">d'ici un an</button>
+                <button type="button" data-key="when_4">je n'ai pas de date</button>
             </div>
             <input type="hidden" name="delai">
         </section>
         <section class="step" id="s-you" aria-labelledby="t-you">
-            <h3 id="t-you" tabindex="-1" data-key="t_you">Où vous répondre&nbsp;?</h3>
+            <h3 id="t-you" tabindex="-1" data-key="t_you">À qui dois-je répondre&nbsp;?</h3>
             <p class="recap pick"></p>
             <label><span data-key="l_name">Votre nom</span><input type="text" id="f-name" name="name" autocomplete="name" required></label>
             <label><span data-key="l_email">Votre e-mail</span><input type="email" id="f-email" name="email" autocomplete="email" required></label>
-            <label class="wide"><span data-key="l_msg">Des précisions (facultatif)</span><textarea id="f-msg" name="message" rows="3"></textarea></label>
-            <button class="btn go wide" data-key="l_send">Envoyer mon message</button>
+            <label class="wide"><span data-key="l_msg">Votre projet en quelques mots (facultatif)</span><textarea id="f-msg" name="message" rows="3"></textarea></label>
+            <button class="btn go wide" data-key="l_send">Envoyer ma demande</button>
         </section>
         <section class="step" id="s-done" aria-labelledby="t-done" hidden>
             <p class="tick" aria-hidden="true">{<b>&#10003;</b>}</p>
-            <h3 id="t-done" tabindex="-1" data-key="t_done">Message envoyé, merci&nbsp;!</h3>
-            <p data-key="done_d">Je réponds généralement dans la journée.</p>
+            <h3 id="t-done" tabindex="-1" data-key="t_done">Votre demande est envoyée, merci&nbsp;!</h3>
+            <p data-key="done_d">Je vous répondrai par e-mail, généralement dans la journée.</p>
         </section>
         <!-- Piège à robots : Formspree ignore l'envoi si ce champ est rempli -->
         <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
         <p id="sent" role="status"></p>
-        <button type="button" id="raw" class="pick" aria-expanded="false" aria-controls="src" data-key="raw">&lt;/&gt; Voir en code</button>
+        <button type="button" id="raw" class="pick" aria-expanded="false" aria-controls="src" data-key="raw">&lt;/&gt; Voir ma demande sous forme de code</button>
         <pre id="src" hidden></pre>
     </form>
     <p class="cta">
